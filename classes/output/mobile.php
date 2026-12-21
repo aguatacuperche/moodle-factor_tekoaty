@@ -35,7 +35,7 @@ class mobile {
     public static function mobile_init(array $args): array {
         return [
             'templates' => [],
-            'javascript' => (string) file_get_contents(__DIR__ . '/../../app/links.js'),
+            'javascript' => self::bare_js((string) file_get_contents(__DIR__ . '/../../app/links.js')),
             'otherdata' => '',
             'disabled' => true,
         ];
@@ -175,5 +175,16 @@ JS;
             'javascript' => self::KEYS_JS,
             'otherdata' => ['code' => clean_param((string) ($args['c'] ?? ''), PARAM_ALPHANUM)],
         ];
+    }
+
+    /**
+     * A script as the phone gets it: without the comments that start a line (the licence header and the notes).
+     *
+     * @param string $js The script as it is in the plugin.
+     * @return string
+     */
+    private static function bare_js(string $js): string {
+        $js = (string) preg_replace('~^[ \t]*/\*.*?\*/[ \t]*\R?~ms', '', $js);
+        return (string) preg_replace('~^[ \t]*//.*\R?~m', '', $js);
     }
 }

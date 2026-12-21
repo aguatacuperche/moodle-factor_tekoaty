@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.15-dev (21 December 2026)
+
+- What people see names no company: the settings say Marandu and Family by their names alone.
+- The script the app runs at start goes to the phone without comments.
+- Spanish: «enviar» instead of «mandar» in every string («Enviar otro aviso», «Te hemos enviado un aviso»).
+
 ## 0.2.14-dev (5 December 2026)
 
 - The copy of the common mail takes the relay of the organization, the way Oksigenia Marandu 0.88.0 and later send
