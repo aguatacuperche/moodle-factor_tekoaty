@@ -45,6 +45,8 @@ function xmldb_factor_tekoaty_install(): bool {
                 $DB->set_field($table, 'factor', 'tekoaty', ['factor' => 'oksigeniaaty']);
             }
         }
+        // The old factor, if its code is still on disk, has nobody left: off, so that sign-in never asks for it.
+        set_config('enabled', 0, 'factor_oksigeniaaty');
     }
 
     return true;
