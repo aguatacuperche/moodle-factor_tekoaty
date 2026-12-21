@@ -49,4 +49,3 @@ $functions = [
 foreach (array_keys($functions) as $name) {
     $functions[preg_replace('/^factor_tekoaty_/', 'factor_oksigeniaaty_', $name)] = $functions[$name];
 }
-
