@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * «Your accesses»: what it lists, who can take a phone away, and how long the sign-ins stay.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \factor_oksigeniaaty\local\accesses
- * @covers     \factor_oksigeniaaty\factor
- * @covers     \factor_oksigeniaaty\task\cleanup
+ * @covers     \factor_tekoaty\local\accesses
+ * @covers     \factor_tekoaty\factor
+ * @covers     \factor_tekoaty\task\cleanup
  */
 final class accesses_test extends \advanced_testcase {
     /**
@@ -34,7 +34,7 @@ final class accesses_test extends \advanced_testcase {
         parent::setUp();
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');
-        set_config('enabled', 1, 'factor_oksigeniaaty');
+        set_config('enabled', 1, 'factor_tekoaty');
         \core_plugin_manager::reset_caches();
     }
 
@@ -81,12 +81,12 @@ final class accesses_test extends \advanced_testcase {
         $this->assertCount(3, $context['history']);
         [$first, $second, $third] = $context['history'];
         $this->assertSame('Safari on macOS', $first['device']);
-        $this->assertSame(get_string('accesses:expired', 'factor_oksigeniaaty'), $first['outcome']);
+        $this->assertSame(get_string('accesses:expired', 'factor_tekoaty'), $first['outcome']);
         $this->assertSame('', $first['via']);
         $this->assertTrue($second['stopped']);
-        $this->assertSame(get_string('accesses:via:app', 'factor_oksigeniaaty'), $second['via']);
+        $this->assertSame(get_string('accesses:via:app', 'factor_tekoaty'), $second['via']);
         $this->assertTrue($third['approved']);
-        $this->assertSame(get_string('accesses:via:telegram', 'factor_oksigeniaaty'), $third['via']);
+        $this->assertSame(get_string('accesses:via:telegram', 'factor_tekoaty'), $third['via']);
         $this->assertStringContainsString('/login/change_password.php', $context['passwordurl']);
     }
 
@@ -128,9 +128,9 @@ final class accesses_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         $device = $this->phone((int) $user->id, 'Pixel 8');
         $this->setUser($user);
-        $info = \tool_mfa\plugininfo\factor::get_factor('oksigeniaaty')->get_manage_info($device);
-        $this->assertStringContainsString(get_string('accesses:summaryonephone', 'factor_oksigeniaaty'), $info);
-        $this->assertStringContainsString('/admin/tool/mfa/factor/oksigeniaaty/accesses.php', $info);
+        $info = \tool_mfa\plugininfo\factor::get_factor('tekoaty')->get_manage_info($device);
+        $this->assertStringContainsString(get_string('accesses:summaryonephone', 'factor_tekoaty'), $info);
+        $this->assertStringContainsString('/admin/tool/mfa/factor/tekoaty/accesses.php', $info);
     }
 
     /**
@@ -147,7 +147,7 @@ final class accesses_test extends \advanced_testcase {
         [$enrol] = devices::new_enrolment($userid);
         $DB->set_field(devices::ENROLTABLE, 'timecreated', time() - 2 * DAYSECS, ['id' => $enrol]);
 
-        (new \factor_oksigeniaaty\task\cleanup())->execute();
+        (new \factor_tekoaty\task\cleanup())->execute();
         $this->assertTrue($DB->record_exists(request::TABLE, ['id' => $kept->id]));
         $this->assertFalse($DB->record_exists(request::TABLE, ['id' => $gone->id]));
         $this->assertFalse($DB->record_exists(devices::ENROLTABLE, ['id' => $enrol]));

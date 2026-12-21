@@ -17,7 +17,7 @@
 /**
  * Scheduled tasks of the factor.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [
     [
-        'classname' => \factor_oksigeniaaty\task\cleanup::class,
+        'classname' => \factor_tekoaty\task\cleanup::class,
         'blocking' => 0,
         'minute' => 'R',
         'hour' => '*',

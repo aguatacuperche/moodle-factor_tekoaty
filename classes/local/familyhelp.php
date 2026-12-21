@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * Help from the family, for someone without their phone and without their recovery codes: another adult of their
@@ -26,13 +26,13 @@ namespace factor_oksigeniaaty\local;
  * an account is told, any of them can give it, and any of them can say «They did not ask me», which stops it and ends
  * that browser's session. The person is told on every channel when help is asked for and when it is used.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class familyhelp {
     /** @var string The table. */
-    public const TABLE = 'factor_oksigeniaaty_help';
+    public const TABLE = 'factor_tekoaty_help';
 
     /** @var string Waiting for the code. */
     public const PENDING = 'pending';
@@ -50,7 +50,7 @@ class familyhelp {
     public const MAXDAY = 3;
 
     /** @var string Oksigenia Family's API. */
-    private const FAMILY = '\local_oksigeniafamily\api';
+    private const FAMILY = '\local_tekofamily\api';
 
     /**
      * Whether the site offers it: Oksigenia Family installed and on, and the setting not turned off.
@@ -59,7 +59,7 @@ class familyhelp {
      */
     public static function enabled(): bool {
         $family = self::FAMILY;
-        if (get_config('factor_oksigeniaaty', 'familyhelp') === '0' || !class_exists($family)) {
+        if (get_config('factor_tekoaty', 'familyhelp') === '0' || !class_exists($family)) {
             return false;
         }
         return !method_exists($family, 'is_available') || $family::is_available();
@@ -172,7 +172,7 @@ class familyhelp {
         if (!preg_match('/^\d{6}$/', (string) $digits)) {
             return false;
         }
-        $lock = \core\lock\lock_config::get_lock_factory('factor_oksigeniaaty')->get_lock('help' . $userid, 5);
+        $lock = \core\lock\lock_config::get_lock_factory('factor_tekoaty')->get_lock('help' . $userid, 5);
         if (!$lock) {
             return false;
         }
@@ -291,7 +291,7 @@ class familyhelp {
             return;
         }
         $a = (object) ['name' => fullname($person), 'minutes' => (int) (self::LIFE / MINSECS)];
-        $url = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/help.php', ['h' => $help->id]);
+        $url = new \moodle_url('/admin/tool/mfa/factor/tekoaty/help.php', ['h' => $help->id]);
         self::send($helper, 'familyhelp', 'familyhelp:helper', $a, $url, 'familyhelp:open');
     }
 
@@ -306,7 +306,7 @@ class familyhelp {
         if (!$user) {
             return;
         }
-        $url = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php');
+        $url = new \moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php');
         self::send($user, 'recovery', 'familyhelp:' . $what, (object) [], $url, 'accesses:title');
     }
 
@@ -334,23 +334,23 @@ class familyhelp {
             $a->site = format_string(get_site()->fullname, true, ['escape' => false]);
             $a->time = userdate(time(), get_string('strftimetime', 'langconfig'), \core_date::get_user_timezone($user));
             $message = new \core\message\message();
-            $message->component = 'factor_oksigeniaaty';
+            $message->component = 'factor_tekoaty';
             $message->name = $provider;
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $user;
             $message->notification = 1;
-            $message->subject = get_string($key . 'subject', 'factor_oksigeniaaty', $a);
-            $message->fullmessage = get_string($key . 'body', 'factor_oksigeniaaty', $a);
+            $message->subject = get_string($key . 'subject', 'factor_tekoaty', $a);
+            $message->fullmessage = get_string($key . 'body', 'factor_tekoaty', $a);
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = '';
             $message->smallmessage = $message->subject;
             $message->contexturl = $url->out(false);
-            $message->contexturlname = get_string($urlname, 'factor_oksigeniaaty');
-            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_oksigeniaaty')->out(false)];
+            $message->contexturlname = get_string($urlname, 'factor_tekoaty');
+            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_tekoaty')->out(false)];
             $pieces = commonmail::security($message, $user, $a->site);
             if ($provider === 'familyhelp') {
                 // An adult asked to help, not the owner of the account.
-                $pieces['reason'] = get_string('familyhelp:helperreason', 'factor_oksigeniaaty', $a);
+                $pieces['reason'] = get_string('familyhelp:helperreason', 'factor_tekoaty', $a);
             }
             commonmail::notice($message, $pieces);
             message_send($message);

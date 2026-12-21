@@ -27,17 +27,17 @@ const that = this;
 class OksigeniaAtyApproveLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
-        this.name = 'factor_oksigeniaaty_approve';
-        this.pattern = /\/admin\/tool\/mfa\/factor\/oksigeniaaty\/approve\.php/;
+        this.name = 'factor_tekoaty_approve';
+        this.pattern = /\/admin\/tool\/mfa\/factor\/(?:teko|oksigenia)aty\/approve\.php/;
     }
 
     getActions(siteIds, url, params) {
         const args = {r: parseInt(params.r || '0', 10)};
         return [{
             action: (siteId) => that.CoreNavigatorService.navigateToSitePath(
-                'siteplugins/content/factor_oksigeniaaty/mobile_approve_view/' + that.Md5.hashAsciiStr(JSON.stringify(args)),
+                'siteplugins/content/factor_tekoaty/mobile_approve_view/' + that.Md5.hashAsciiStr(JSON.stringify(args)),
                 {
-                    params: {title: that.TranslateService.instant('plugin.factor_oksigeniaaty.mobile:title'), args},
+                    params: {title: that.TranslateService.instant('plugin.factor_tekoaty.mobile:title'), args},
                     siteId,
                 }
             ),
@@ -51,17 +51,17 @@ that.CoreContentLinksDelegate.registerHandler(new OksigeniaAtyApproveLinks());
 class OksigeniaAtyEnrolLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
-        this.name = 'factor_oksigeniaaty_enrol';
-        this.pattern = /\/admin\/tool\/mfa\/factor\/oksigeniaaty\/enrol\.php\?(?:[^#]*&)?c=[0-9a-zA-Z]+/;
+        this.name = 'factor_tekoaty_enrol';
+        this.pattern = /\/admin\/tool\/mfa\/factor\/(?:teko|oksigenia)aty\/enrol\.php\?(?:[^#]*&)?c=[0-9a-zA-Z]+/;
     }
 
     getActions(siteIds, url, params) {
         const args = {c: String(params.c || '').replace(/[^0-9a-zA-Z]/g, '')};
         return [{
             action: (siteId) => that.CoreNavigatorService.navigateToSitePath(
-                'siteplugins/content/factor_oksigeniaaty/mobile_enrol_view/' + that.Md5.hashAsciiStr(JSON.stringify(args)),
+                'siteplugins/content/factor_tekoaty/mobile_enrol_view/' + that.Md5.hashAsciiStr(JSON.stringify(args)),
                 {
-                    params: {title: that.TranslateService.instant('plugin.factor_oksigeniaaty.enrol:title'), args},
+                    params: {title: that.TranslateService.instant('plugin.factor_tekoaty.enrol:title'), args},
                     siteId,
                 }
             ),

@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Strings for factor_oksigeniaaty, in Spanish.
+ * Strings for factor_tekoaty, in Spanish.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -171,26 +171,26 @@ $string['notify:body'] = '¿Entras tú? {$a}. Toca para aprobar o parar.';
 $string['notify:link'] = 'Aprobar o parar';
 $string['notify:subject'] = '¿Eres tú? Entrada en {$a}';
 $string['pluginname'] = 'Aprobar desde el móvil';
-$string['privacy:metadata:factor_oksigeniaaty_codes'] = 'Cada código de recuperación de la persona, solo su huella; se guarda hasta que se crean otros.';
-$string['privacy:metadata:factor_oksigeniaaty_codes:timecreated'] = 'Cuándo se creó.';
-$string['privacy:metadata:factor_oksigeniaaty_codes:timeused'] = 'Cuándo se usó.';
-$string['privacy:metadata:factor_oksigeniaaty_codes:userid'] = 'De quién es el código.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol'] = 'Cada código para dar de alta un móvil, guardado un día.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol:status'] = 'Si se usó.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol:timecreated'] = 'Cuándo se hizo.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol:userid'] = 'La persona cuyo móvil da de alta.';
-$string['privacy:metadata:factor_oksigeniaaty_help'] = 'Cada vez que la persona pidió a un adulto de su familia un código para entrar; se guarda 30 días.';
-$string['privacy:metadata:factor_oksigeniaaty_help:status'] = 'Qué pasó con la petición.';
-$string['privacy:metadata:factor_oksigeniaaty_help:timecreated'] = 'Cuándo se pidió.';
-$string['privacy:metadata:factor_oksigeniaaty_help:userid'] = 'Quién la pidió.';
-$string['privacy:metadata:factor_oksigeniaaty_req'] = 'Cada petición para aprobar una entrada, guardada 30 días para que la persona la vea en «Tus accesos».';
-$string['privacy:metadata:factor_oksigeniaaty_req:device'] = 'El navegador y el sistema de la entrada.';
-$string['privacy:metadata:factor_oksigeniaaty_req:ip'] = 'La dirección desde la que se entró.';
-$string['privacy:metadata:factor_oksigeniaaty_req:status'] = 'Qué pasó con la petición.';
-$string['privacy:metadata:factor_oksigeniaaty_req:timeanswered'] = 'Cuándo se respondió.';
-$string['privacy:metadata:factor_oksigeniaaty_req:timecreated'] = 'Cuándo se hizo.';
-$string['privacy:metadata:factor_oksigeniaaty_req:userid'] = 'Quien entra.';
-$string['privacy:metadata:factor_oksigeniaaty_req:via'] = 'Dónde se respondió: la app, la web o un chat.';
+$string['privacy:metadata:factor_tekoaty_codes'] = 'Cada código de recuperación de la persona, solo su huella; se guarda hasta que se crean otros.';
+$string['privacy:metadata:factor_tekoaty_codes:timecreated'] = 'Cuándo se creó.';
+$string['privacy:metadata:factor_tekoaty_codes:timeused'] = 'Cuándo se usó.';
+$string['privacy:metadata:factor_tekoaty_codes:userid'] = 'De quién es el código.';
+$string['privacy:metadata:factor_tekoaty_enrol'] = 'Cada código para dar de alta un móvil, guardado un día.';
+$string['privacy:metadata:factor_tekoaty_enrol:status'] = 'Si se usó.';
+$string['privacy:metadata:factor_tekoaty_enrol:timecreated'] = 'Cuándo se hizo.';
+$string['privacy:metadata:factor_tekoaty_enrol:userid'] = 'La persona cuyo móvil da de alta.';
+$string['privacy:metadata:factor_tekoaty_help'] = 'Cada vez que la persona pidió a un adulto de su familia un código para entrar; se guarda 30 días.';
+$string['privacy:metadata:factor_tekoaty_help:status'] = 'Qué pasó con la petición.';
+$string['privacy:metadata:factor_tekoaty_help:timecreated'] = 'Cuándo se pidió.';
+$string['privacy:metadata:factor_tekoaty_help:userid'] = 'Quién la pidió.';
+$string['privacy:metadata:factor_tekoaty_req'] = 'Cada petición para aprobar una entrada, guardada 30 días para que la persona la vea en «Tus accesos».';
+$string['privacy:metadata:factor_tekoaty_req:device'] = 'El navegador y el sistema de la entrada.';
+$string['privacy:metadata:factor_tekoaty_req:ip'] = 'La dirección desde la que se entró.';
+$string['privacy:metadata:factor_tekoaty_req:status'] = 'Qué pasó con la petición.';
+$string['privacy:metadata:factor_tekoaty_req:timeanswered'] = 'Cuándo se respondió.';
+$string['privacy:metadata:factor_tekoaty_req:timecreated'] = 'Cuándo se hizo.';
+$string['privacy:metadata:factor_tekoaty_req:userid'] = 'Quien entra.';
+$string['privacy:metadata:factor_tekoaty_req:via'] = 'Dónde se respondió: la app, la web o un chat.';
 $string['recovery:create'] = 'Crear códigos';
 $string['recovery:createnew'] = 'Crear códigos nuevos';
 $string['recovery:createnewconfirm'] = 'Los códigos que tienes dejarán de valer. Imprime o guarda los nuevos.';

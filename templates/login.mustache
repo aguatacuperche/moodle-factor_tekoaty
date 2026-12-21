@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template factor_oksigeniaaty/login
+    @template factor_tekoaty/login
 
     The sign-in screen: the number to tap on the phone while it waits, or why there is none.
 
@@ -23,9 +23,9 @@
     {
         "code": 42,
         "waiting": true,
-        "checkurl": "https://example.com/admin/tool/mfa/factor/oksigeniaaty/check.php?r=1&sesskey=x",
+        "checkurl": "https://example.com/admin/tool/mfa/factor/tekoaty/check.php?r=1&sesskey=x",
         "expired": false,
-        "againurl": "https://example.com/admin/tool/mfa/auth.php?factorname=oksigeniaaty&oksigeniaatyagain=1&sesskey=x",
+        "againurl": "https://example.com/admin/tool/mfa/auth.php?factorname=tekoaty&tekoatyagain=1&sesskey=x",
         "minutes": 3,
         "typed": false,
         "seconds": 178,
@@ -37,7 +37,7 @@
         "reachable": true,
         "codes": true,
         "codeerror": "",
-        "helpurl": "https://example.com/admin/tool/mfa/auth.php?factorname=oksigeniaaty&oksigeniaatyhelp=1&sesskey=x",
+        "helpurl": "https://example.com/admin/tool/mfa/auth.php?factorname=tekoaty&tekoatyhelp=1&sesskey=x",
         "helpwaiting": "",
         "onlytext": "",
         "codelabel": "Recovery code",
@@ -45,31 +45,31 @@
         "codesummary": "No phone? Use a recovery code"
     }
 }}
-<div class="factor-oksigeniaaty-login"{{#waiting}} data-oksigeniaaty-check="{{checkurl}}"{{/waiting}}{{^waiting}} data-oksigeniaaty-nosubmit{{/waiting}}>
+<div class="factor-tekoaty-login"{{#waiting}} data-tekoaty-check="{{checkurl}}"{{/waiting}}{{^waiting}} data-tekoaty-nosubmit{{/waiting}}>
     {{#waiting}}
     <p>{{sent}}</p>
-    <p class="factor-oksigeniaaty-pick">{{#typed}}{{#str}} wait:type, factor_oksigeniaaty {{/str}}{{/typed}}{{^typed}}{{#str}} wait:pick, factor_oksigeniaaty {{/str}}{{/typed}}</p>
-    <p class="factor-oksigeniaaty-code"><span class="visually-hidden sr-only">{{#str}} wait:codehidden, factor_oksigeniaaty {{/str}} </span>{{code}}</p>
-    <p class="factor-oksigeniaaty-status">
+    <p class="factor-tekoaty-pick">{{#typed}}{{#str}} wait:type, factor_tekoaty {{/str}}{{/typed}}{{^typed}}{{#str}} wait:pick, factor_tekoaty {{/str}}{{/typed}}</p>
+    <p class="factor-tekoaty-code"><span class="visually-hidden sr-only">{{#str}} wait:codehidden, factor_tekoaty {{/str}} </span>{{code}}</p>
+    <p class="factor-tekoaty-status">
         <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-        {{#str}} wait, factor_oksigeniaaty {{/str}}
+        {{#str}} wait, factor_tekoaty {{/str}}
     </p>
     <div aria-live="polite">
     {{#early}}
-    <p class="factor-oksigeniaaty-early">{{early}}</p>
+    <p class="factor-tekoaty-early">{{early}}</p>
     {{/early}}
     </div>
-    <p class="factor-oksigeniaaty-valid" data-oksigeniaaty-left="{{seconds}}"
-        data-oksigeniaaty-lefttext="{{lefttext}}">{{#str}} wait:valid, factor_oksigeniaaty, {{minutes}} {{/str}}</p>
-    <p class="visually-hidden sr-only" aria-live="polite" data-oksigeniaaty-says="{{says}}"></p>
-    <p class="factor-oksigeniaaty-resend" data-oksigeniaaty-resend hidden>
-        {{#str}} wait:resendhint, factor_oksigeniaaty {{/str}}
-        <a href="{{againurl}}">{{#str}} wait:resend, factor_oksigeniaaty {{/str}}</a>
+    <p class="factor-tekoaty-valid" data-tekoaty-left="{{seconds}}"
+        data-tekoaty-lefttext="{{lefttext}}">{{#str}} wait:valid, factor_tekoaty, {{minutes}} {{/str}}</p>
+    <p class="visually-hidden sr-only" aria-live="polite" data-tekoaty-says="{{says}}"></p>
+    <p class="factor-tekoaty-resend" data-tekoaty-resend hidden>
+        {{#str}} wait:resendhint, factor_tekoaty {{/str}}
+        <a href="{{againurl}}">{{#str}} wait:resend, factor_tekoaty {{/str}}</a>
     </p>
     {{/waiting}}
     {{#expired}}
-    <p role="status">{{#str}} wait:expired, factor_oksigeniaaty, {{minutes}} {{/str}}</p>
-    <p><a class="btn btn-primary" href="{{againurl}}">{{#str}} wait:again, factor_oksigeniaaty {{/str}}</a></p>
+    <p role="status">{{#str}} wait:expired, factor_tekoaty, {{minutes}} {{/str}}</p>
+    <p><a class="btn btn-primary" href="{{againurl}}">{{#str}} wait:again, factor_tekoaty {{/str}}</a></p>
     {{/expired}}
     {{#problem}}
     <div class="alert alert-warning" role="alert">{{problem}}</div>
@@ -78,23 +78,23 @@
     <p>{{onlytext}}</p>
     {{/onlytext}}
     {{#codes}}
-    <details class="factor-oksigeniaaty-recovery mt-3"{{#codeerror}} open{{/codeerror}}{{^reachable}} open{{/reachable}}{{#helpwaiting}} open{{/helpwaiting}}>
+    <details class="factor-tekoaty-recovery mt-3"{{#codeerror}} open{{/codeerror}}{{^reachable}} open{{/reachable}}{{#helpwaiting}} open{{/helpwaiting}}>
         <summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>{{codesummary}}</summary>
         {{#helpwaiting}}
         <p class="mt-2 mb-0 fo-ayuda-avisados" role="status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.4 2.5-6 5.5-6s5.5 2.6 5.5 6"/><path d="M14 20c.2-2.8 1.4-4.8 3-4.8 2 0 3.5 2.2 3.5 4.8"/></svg><span>{{helpwaiting}}</span></p>
         {{/helpwaiting}}
-        <label for="factor-oksigeniaaty-recoverycode" class="mt-2">{{codelabel}}</label>
-        <input type="text" id="factor-oksigeniaaty-recoverycode" name="oksigeniaatycode" class="form-control factor-oksigeniaaty-recoverycode{{#codeerror}} is-invalid{{/codeerror}}"
+        <label for="factor-tekoaty-recoverycode" class="mt-2">{{codelabel}}</label>
+        <input type="text" id="factor-tekoaty-recoverycode" name="tekoatycode" class="form-control factor-tekoaty-recoverycode{{#codeerror}} is-invalid{{/codeerror}}"
             inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="20" placeholder="{{codeplaceholder}}"
-            {{#codeerror}}aria-describedby="factor-oksigeniaaty-recoveryerror" aria-invalid="true"{{/codeerror}}>
+            {{#codeerror}}aria-describedby="factor-tekoaty-recoveryerror" aria-invalid="true"{{/codeerror}}>
         {{#codeerror}}
-        <div id="factor-oksigeniaaty-recoveryerror" class="invalid-feedback d-block" role="alert">{{codeerror}}</div>
+        <div id="factor-tekoaty-recoveryerror" class="invalid-feedback d-block" role="alert">{{codeerror}}</div>
         {{/codeerror}}
-        <button type="submit" class="btn btn-primary mt-2" name="oksigeniaatyusecode" value="1">{{#str}} recovery:enter, factor_oksigeniaaty {{/str}}</button>
-        <p class="mt-2"><small>{{#str}} recovery:once, factor_oksigeniaaty {{/str}}</small></p>
+        <button type="submit" class="btn btn-primary mt-2" name="tekoatyusecode" value="1">{{#str}} recovery:enter, factor_tekoaty {{/str}}</button>
+        <p class="mt-2"><small>{{#str}} recovery:once, factor_tekoaty {{/str}}</small></p>
     </details>
     {{/codes}}
     {{#helpurl}}
-    <p class="factor-oksigeniaaty-familyhelp mt-3"><a href="{{helpurl}}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.4 2.5-6 5.5-6s5.5 2.6 5.5 6"/><path d="M14 20c.2-2.8 1.4-4.8 3-4.8 2 0 3.5 2.2 3.5 4.8"/></svg>{{#str}} familyhelp:ask, factor_oksigeniaaty {{/str}}</a></p>
+    <p class="factor-tekoaty-familyhelp mt-3"><a href="{{helpurl}}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.4 2.5-6 5.5-6s5.5 2.6 5.5 6"/><path d="M14 20c.2-2.8 1.4-4.8 3-4.8 2 0 3.5 2.2 3.5 4.8"/></svg>{{#str}} familyhelp:ask, factor_tekoaty {{/str}}</a></p>
     {{/helpurl}}
 </div>

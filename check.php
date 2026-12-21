@@ -19,19 +19,19 @@
  * page among those that do not wait for it), only about the request of this same session; or, on the setup page,
  * whether the app has registered the phone with that page's code, only about the person's own codes.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\request;
 
 $id = optional_param('r', 0, PARAM_INT);
 $enrolid = optional_param('e', 0, PARAM_INT);
 
-$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/check.php'));
+$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/tekoaty/check.php'));
 $PAGE->set_context(context_system::instance());
 require_login(null, false);
 require_sesskey();
@@ -40,7 +40,7 @@ require_sesskey();
 
 if ($enrolid) {
     // The setup page waits for the app to register the phone with its code.
-    $enrol = \factor_oksigeniaaty\local\devices::enrolment($enrolid, (int) $USER->id);
+    $enrol = \factor_tekoaty\local\devices::enrolment($enrolid, (int) $USER->id);
     $status = $enrol ? $enrol->status : 'none';
 } else {
     $request = request::for_session((int) $USER->id, request::session_hash());

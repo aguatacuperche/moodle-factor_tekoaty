@@ -17,7 +17,7 @@
 /**
  * Settings of the factor, with those every factor has (on and weight).
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,25 +26,25 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_heading(
-        'factor_oksigeniaaty/description',
+        'factor_tekoaty/description',
         '',
-        new lang_string('settings:description', 'factor_oksigeniaaty')
+        new lang_string('settings:description', 'factor_tekoaty')
     ));
-    $settings->add(new admin_setting_heading('factor_oksigeniaaty/settings', new lang_string('settings', 'moodle'), ''));
+    $settings->add(new admin_setting_heading('factor_tekoaty/settings', new lang_string('settings', 'moodle'), ''));
 
     $enabled = new admin_setting_configcheckbox(
-        'factor_oksigeniaaty/enabled',
+        'factor_tekoaty/enabled',
         new lang_string('settings:enablefactor', 'tool_mfa'),
         new lang_string('settings:enablefactor_help', 'tool_mfa'),
         0
     );
     $enabled->set_updatedcallback(function () {
-        \tool_mfa\manager::do_factor_action('oksigeniaaty', get_config('factor_oksigeniaaty', 'enabled') ? 'enable' : 'disable');
+        \tool_mfa\manager::do_factor_action('tekoaty', get_config('factor_tekoaty', 'enabled') ? 'enable' : 'disable');
     });
     $settings->add($enabled);
 
     $settings->add(new admin_setting_configtext(
-        'factor_oksigeniaaty/weight',
+        'factor_tekoaty/weight',
         new lang_string('settings:weight', 'tool_mfa'),
         new lang_string('settings:weight_help', 'tool_mfa'),
         100,
@@ -52,16 +52,16 @@ if ($ADMIN->fulltree) {
     ));
 
     $settings->add(new admin_setting_configcheckbox(
-        'factor_oksigeniaaty/familyhelp',
-        new lang_string('settings:familyhelp', 'factor_oksigeniaaty'),
-        new lang_string('settings:familyhelp_help', 'factor_oksigeniaaty'),
+        'factor_tekoaty/familyhelp',
+        new lang_string('settings:familyhelp', 'factor_tekoaty'),
+        new lang_string('settings:familyhelp_help', 'factor_tekoaty'),
         1
     ));
 
     $settings->add(new admin_setting_configduration(
-        'factor_oksigeniaaty/validity',
-        new lang_string('settings:validity', 'factor_oksigeniaaty'),
-        new lang_string('settings:validity_help', 'factor_oksigeniaaty'),
+        'factor_tekoaty/validity',
+        new lang_string('settings:validity', 'factor_tekoaty'),
+        new lang_string('settings:validity_help', 'factor_tekoaty'),
         3 * MINSECS,
         MINSECS
     ));

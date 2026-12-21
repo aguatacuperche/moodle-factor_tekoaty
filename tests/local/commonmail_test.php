@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * The notices of the security of an account in the common look of the organization, by the way of Oksigenia Marandu
  * when it is there.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \factor_oksigeniaaty\local\commonmail
- * @covers     \factor_oksigeniaaty\local\recovery
+ * @covers     \factor_tekoaty\local\commonmail
+ * @covers     \factor_tekoaty\local\recovery
  */
 final class commonmail_test extends \advanced_testcase {
     /**
@@ -49,8 +49,8 @@ final class commonmail_test extends \advanced_testcase {
             ['action' => ['actionurl' => 'https://example.org/accesos', 'actiontext' => 'Tus accesos']],
         ], $pieces['blocks']);
         $this->assertSame(
-            ['Asunto', 'Asunto', get_string('mail:hello', 'factor_oksigeniaaty', 'Ana'),
-                get_string('mail:reason', 'factor_oksigeniaaty', 'Colegio')],
+            ['Asunto', 'Asunto', get_string('mail:hello', 'factor_tekoaty', 'Ana'),
+                get_string('mail:reason', 'factor_tekoaty', 'Colegio')],
             [$pieces['subject'], $pieces['heading'], $pieces['hello'], $pieces['reason']]
         );
     }
@@ -65,7 +65,7 @@ final class commonmail_test extends \advanced_testcase {
         }
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');
-        set_config('enabled', 1, 'factor_oksigeniaaty');
+        set_config('enabled', 1, 'factor_tekoaty');
         \core_plugin_manager::reset_caches();
         $user = $this->getDataGenerator()->create_user(['firstname' => 'Ana']);
         $sink = $this->redirectEmails();
@@ -77,7 +77,7 @@ final class commonmail_test extends \advanced_testcase {
         $this->assertStringContainsString('Auto-Submitted: auto-generated', $mails[0]->header);
         $raw = quoted_printable_decode($mails[0]->body);
         $this->assertStringContainsString('text/plain', $raw);
-        $this->assertStringContainsString('factor/oksigeniaaty/accesses.php', $raw);
+        $this->assertStringContainsString('factor/tekoaty/accesses.php', $raw);
         $this->assertStringContainsString('Ana', $raw);
     }
 }

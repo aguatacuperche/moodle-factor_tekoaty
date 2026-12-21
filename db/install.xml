@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="admin/tool/mfa/factor/oksigeniaaty/db" VERSION="20261121" COMMENT="XMLDB file for factor_oksigeniaaty"
+<XMLDB PATH="admin/tool/mfa/factor/tekoaty/db" VERSION="20261121" COMMENT="XMLDB file for factor_tekoaty"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="factor_oksigeniaaty_req" COMMENT="Each request to approve a sign-in from the phone">
+    <TABLE NAME="factor_tekoaty_req" COMMENT="Each request to approve a sign-in from the phone">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Who is signing in"/>
@@ -28,7 +28,7 @@
         <INDEX NAME="status-timecreated" UNIQUE="false" FIELDS="status, timecreated"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="factor_oksigeniaaty_enrol" COMMENT="Each code to register a phone, shown on a page that passed another factor">
+    <TABLE NAME="factor_tekoaty_enrol" COMMENT="Each code to register a phone, shown on a page that passed another factor">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The person whose phone it registers"/>
@@ -46,7 +46,7 @@
         <INDEX NAME="codehash" UNIQUE="false" FIELDS="codehash"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="factor_oksigeniaaty_codes" COMMENT="Each recovery code of a person, for the day the phone is lost; only its hash">
+    <TABLE NAME="factor_tekoaty_codes" COMMENT="Each recovery code of a person, for the day the phone is lost; only its hash">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Whose code it is"/>
@@ -62,7 +62,7 @@
         <INDEX NAME="codehash" UNIQUE="false" FIELDS="codehash"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="factor_oksigeniaaty_help" COMMENT="Each time someone without phone or codes asks an adult of their family for a code">
+    <TABLE NAME="factor_tekoaty_help" COMMENT="Each time someone without phone or codes asks an adult of their family for a code">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Who is signing in"/>

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * A request to approve a sign-in: the number the sign-in screen shows, the three the phone offers (the right one among
@@ -25,13 +25,13 @@ namespace factor_oksigeniaaty\local;
  * through a chat of theirs; one answer closes it, whatever it was. A wrong number stops the sign-in as «It was not me»
  * does: whoever taps without looking does not let anyone in.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class request {
     /** @var string The table. */
-    public const TABLE = 'factor_oksigeniaaty_req';
+    public const TABLE = 'factor_tekoaty_req';
 
     /** @var string Waiting for the phone. */
     public const PENDING = 'pending';
@@ -70,7 +70,7 @@ class request {
      * @return int
      */
     public static function validity(): int {
-        $seconds = (int) get_config('factor_oksigeniaaty', 'validity');
+        $seconds = (int) get_config('factor_tekoaty', 'validity');
         return $seconds > 0 ? max(30, min($seconds, 15 * MINSECS)) : 3 * MINSECS;
     }
 
@@ -263,7 +263,7 @@ class request {
      */
     public static function answer(int $id, int $userid, string $choice, string $via): string {
         global $DB;
-        $lock = \core\lock\lock_config::get_lock_factory('factor_oksigeniaaty')->get_lock('request' . $id, 5);
+        $lock = \core\lock\lock_config::get_lock_factory('factor_tekoaty')->get_lock('request' . $id, 5);
         if (!$lock) {
             $request = self::get($id, $userid);
             return $request ? $request->status : '';
@@ -348,7 +348,7 @@ class request {
     public static function describe(string $useragent): string {
         $browsers = [
             'Edg/' => 'Edge', 'OPR/' => 'Opera', 'SamsungBrowser/' => 'Samsung Internet', 'Firefox/' => 'Firefox',
-            'MoodleMobile' => get_string('device:app', 'factor_oksigeniaaty'), 'Chrome/' => 'Chrome',
+            'MoodleMobile' => get_string('device:app', 'factor_tekoaty'), 'Chrome/' => 'Chrome',
             'CriOS/' => 'Chrome', 'FxiOS/' => 'Firefox', 'Safari/' => 'Safari',
         ];
         $systems = [
@@ -370,11 +370,11 @@ class request {
             }
         }
         if ($browser === '' && $system === '') {
-            return get_string('device:unknown', 'factor_oksigeniaaty');
+            return get_string('device:unknown', 'factor_tekoaty');
         }
         if ($browser === '' || $system === '') {
             return $browser . $system;
         }
-        return get_string('device', 'factor_oksigeniaaty', (object) ['browser' => $browser, 'os' => $system]);
+        return get_string('device', 'factor_tekoaty', (object) ['browser' => $browser, 'os' => $system]);
     }
 }

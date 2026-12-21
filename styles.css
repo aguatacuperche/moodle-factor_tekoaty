@@ -1,11 +1,11 @@
 /* The number to tap on the phone, large enough to read from a step away, in the theme's colours. */
-.factor-oksigeniaaty-login {
+.factor-tekoaty-login {
     width: 100%;
     text-align: center;
     margin-bottom: 1rem;
 }
 
-.factor-oksigeniaaty-code {
+.factor-tekoaty-code {
     font-size: 3.5rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -14,21 +14,21 @@
     font-variant-numeric: tabular-nums;
 }
 
-.factor-oksigeniaaty-status {
+.factor-tekoaty-status {
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.factor-oksigeniaaty-choices {
+.factor-tekoaty-choices {
     display: flex;
     gap: 0.75rem;
     margin: 1rem 0;
 }
 
-.factor-oksigeniaaty-choices form {
+.factor-tekoaty-choices form {
     flex: 1 1 0;
 }
 
-.factor-oksigeniaaty-choice {
+.factor-tekoaty-choice {
     width: 100%;
     font-size: 1.75rem;
     font-weight: 700;
@@ -36,65 +36,65 @@
     font-variant-numeric: tabular-nums;
 }
 
-.factor-oksigeniaaty-valid,
-.factor-oksigeniaaty-early {
+.factor-tekoaty-valid,
+.factor-tekoaty-early {
     font-size: 0.9rem;
     margin-bottom: 0.25rem;
 }
 
-.factor-oksigeniaaty-early {
+.factor-tekoaty-early {
     font-weight: 600;
 }
 
-.factor-oksigeniaaty-stopped {
+.factor-tekoaty-stopped {
     text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .factor-oksigeniaaty-status .spinner-border {
+    .factor-tekoaty-status .spinner-border {
         animation: none;
     }
 }
 
 /* The way in with a recovery code, below the number: left-aligned, as a form is. */
-.factor-oksigeniaaty-recovery {
+.factor-tekoaty-recovery {
     text-align: start;
     margin-top: 1rem;
 }
 
-.factor-oksigeniaaty-recovery summary {
+.factor-tekoaty-recovery summary {
     cursor: pointer;
 }
 
 /* The recovery codes, to print: large, in two columns, with figures of the same width. */
-.factor-oksigeniaaty-codes-list {
+.factor-tekoaty-codes-list {
     columns: 2;
     font-size: 1.25rem;
     font-variant-numeric: tabular-nums;
 }
 
-.factor-oksigeniaaty-codes-list code {
+.factor-tekoaty-codes-list code {
     color: inherit;
     font-size: inherit;
 }
 
 @media print {
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes nav.navbar,
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes #page-header,
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes #page-footer,
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes .drawer,
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes .drawer-toggles,
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes .btn-footer-popover,
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes .factor-oksigeniaaty-codes-actions {
+    #page-admin-tool-mfa-factor-tekoaty-codes nav.navbar,
+    #page-admin-tool-mfa-factor-tekoaty-codes #page-header,
+    #page-admin-tool-mfa-factor-tekoaty-codes #page-footer,
+    #page-admin-tool-mfa-factor-tekoaty-codes .drawer,
+    #page-admin-tool-mfa-factor-tekoaty-codes .drawer-toggles,
+    #page-admin-tool-mfa-factor-tekoaty-codes .btn-footer-popover,
+    #page-admin-tool-mfa-factor-tekoaty-codes .factor-tekoaty-codes-actions {
         display: none;
     }
     /* The theme's page is as tall as the screen, below the space of the bar: on paper, a blank second page. */
 
-    body#page-admin-tool-mfa-factor-oksigeniaaty-codes {
+    body#page-admin-tool-mfa-factor-tekoaty-codes {
         height: auto;
     }
 
-    #page-admin-tool-mfa-factor-oksigeniaaty-codes #page-wrapper {
+    #page-admin-tool-mfa-factor-tekoaty-codes #page-wrapper {
         height: auto;
         min-height: 0;
     }
@@ -104,20 +104,20 @@
    side and the sign-ins by day on the other (one under the other on a phone). A stopped sign-in shows by its amber edge
    and its words, not by red. Only Bootstrap's variables, so the theme's light and dark both work. */
 
-.factor-oksigeniaaty-accesses {
+.factor-tekoaty-accesses {
     --fo-r: 14px;
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-.factor-oksigeniaaty-accesses svg {
+.factor-tekoaty-accesses svg {
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
 }
 
-.factor-oksigeniaaty-accesses p {
+.factor-tekoaty-accesses p {
     margin: 0;
 }
 
@@ -284,7 +284,7 @@
 }
 
 /* the sign-ins: by day, the hour first, a mark for what happened */
-.factor-oksigeniaaty-accesses p.fo-intro {
+.factor-tekoaty-accesses p.fo-intro {
     color: var(--bs-secondary-color, #6c757d);
     margin-bottom: .5rem;
 }
@@ -533,7 +533,7 @@
     color: #495057;
 }
 
-.factor-oksigeniaaty-codes-list.fo-hoja-codigos {
+.factor-tekoaty-codes-list.fo-hoja-codigos {
     columns: 2;
     column-gap: 2.5rem;
     margin: 1.25rem 0;
@@ -576,7 +576,7 @@
     font-weight: 600;
 }
 
-.factor-oksigeniaaty-codes-actions {
+.factor-tekoaty-codes-actions {
     display: flex;
     gap: .5rem;
     flex-wrap: wrap;
@@ -588,7 +588,7 @@
         padding: 1.25rem 1rem;
     }
 
-    .factor-oksigeniaaty-codes-list.fo-hoja-codigos {
+    .factor-tekoaty-codes-list.fo-hoja-codigos {
         columns: 1;
         font-size: 1.45rem;
     }
@@ -606,7 +606,7 @@
         padding: 12mm 14mm;
     }
 
-    .factor-oksigeniaaty-codes-list.fo-hoja-codigos {
+    .factor-tekoaty-codes-list.fo-hoja-codigos {
         columns: 2;
         font-size: 26px;
     }
@@ -615,7 +615,7 @@
 /* The way in with a recovery code, under the number: a quiet line with its key, and when open, a big field that already
    shows the shape of a code. */
 
-.factor-oksigeniaaty-recovery summary {
+.factor-tekoaty-recovery summary {
     display: inline-flex;
     align-items: center;
     gap: .45rem;
@@ -624,24 +624,24 @@
     list-style: none;
 }
 
-.factor-oksigeniaaty-recovery summary::-webkit-details-marker {
+.factor-tekoaty-recovery summary::-webkit-details-marker {
     display: none;
 }
 
-.factor-oksigeniaaty-recovery summary svg {
+.factor-tekoaty-recovery summary svg {
     width: 1.2rem;
     height: 1.2rem;
     flex: none;
 }
 
-.factor-oksigeniaaty-recovery[open] {
+.factor-tekoaty-recovery[open] {
     padding: .9rem 1rem 1rem;
     border-radius: 12px;
     background: var(--bs-tertiary-bg, #f8f9fa);
     border: 1px solid var(--bs-border-color, #dee2e6);
 }
 
-.factor-oksigeniaaty-recoverycode {
+.factor-tekoaty-recoverycode {
     max-width: 16rem;
     font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
     font-size: 1.5rem;
@@ -654,17 +654,17 @@
    code big to say aloud with how long it lasts, and then the warning and «They did not ask me» together, the button as
    wide as the page, so it is seen without looking for it. Calm: nothing in red but that one outline. */
 
-.factor-oksigeniaaty-help {
+.factor-tekoaty-help {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-.factor-oksigeniaaty-help p {
+.factor-tekoaty-help p {
     margin: 0;
 }
 
-.factor-oksigeniaaty-help svg {
+.factor-tekoaty-help svg {
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
@@ -706,7 +706,7 @@
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.factor-oksigeniaaty-helpcode {
+.factor-tekoaty-helpcode {
     margin: .35rem 0 .4rem;
     font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
     letter-spacing: .12em;
@@ -741,7 +741,7 @@
     color: var(--bs-primary, #0f6cbf);
 }
 
-.factor-oksigeniaaty-help .btn.fo-ayuda-no {
+.factor-tekoaty-help .btn.fo-ayuda-no {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -780,21 +780,21 @@
 }
 
 @media (min-width: 768px) {
-    .factor-oksigeniaaty-help .btn.fo-ayuda-no {
+    .factor-tekoaty-help .btn.fo-ayuda-no {
         width: auto;
         align-self: flex-start;
     }
 }
 
 /* the way in: asking the family, with its sign; and, once asked, the notice in the code box */
-.factor-oksigeniaaty-familyhelp a {
+.factor-tekoaty-familyhelp a {
     display: inline-flex;
     align-items: center;
     gap: .45rem;
     font-weight: 600;
 }
 
-.factor-oksigeniaaty-familyhelp svg,
+.factor-tekoaty-familyhelp svg,
 .fo-ayuda-avisados svg,
 .fo-ayudan svg {
     flex: none;
@@ -819,10 +819,10 @@
     margin-top: .25rem;
 }
 
-.factor-oksigeniaaty-familyhelp {
+.factor-tekoaty-familyhelp {
     text-align: start;
 }
 
-.factor-oksigeniaaty-familyhelp a {
+.factor-tekoaty-familyhelp a {
     text-decoration: none;
 }

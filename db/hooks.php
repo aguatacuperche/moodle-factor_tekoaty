@@ -17,7 +17,7 @@
 /**
  * Hook callbacks of the factor.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,10 +25,15 @@
 defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
-    // The answer from Telegram or WhatsApp, when Oksigenia Marandu is installed; without it the hook does not exist and
-    // this line does nothing.
+    // The answer from Telegram or WhatsApp, when Marandu is installed; without it the hook does not exist and these lines
+    // do nothing. With both names while Marandu moves to local_tekomarandu (shared/nombres-teko.md in hq); the callback
+    // takes each answer once.
+    [
+        'hook' => '\local_tekomarandu\hook\answer_received',
+        'callback' => '\factor_tekoaty\local\chats::answer_received',
+    ],
     [
         'hook' => '\local_oksigeniamarandu\hook\answer_received',
-        'callback' => '\factor_oksigeniaaty\local\chats::answer_received',
+        'callback' => '\factor_tekoaty\local\chats::answer_received',
     ],
 ];

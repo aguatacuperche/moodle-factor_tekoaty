@@ -14,21 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\external;
+namespace factor_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use factor_oksigeniaaty\local\chats;
-use factor_oksigeniaaty\local\devices;
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\chats;
+use factor_tekoaty\local\devices;
+use factor_tekoaty\local\request;
 
 /**
  * The phone answers a request to approve a sign-in: one of the numbers it was offered, or «It was not me», signed
  * with the key it got when it was registered.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -72,7 +72,7 @@ class answer extends external_api {
         if (!devices::verify($params['device'], (int) $USER->id, $message, $params['proof'])) {
             return [
                 'status' => 'notenrolled',
-                'message' => get_string('approve:notenrolled', 'factor_oksigeniaaty'),
+                'message' => get_string('approve:notenrolled', 'factor_tekoaty'),
             ];
         }
         $status = request::answer($params['requestid'], (int) $USER->id, $params['choice'], 'app');

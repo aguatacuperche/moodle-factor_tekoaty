@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty;
+namespace factor_tekoaty;
 
-use factor_oksigeniaaty\local\chats;
-use factor_oksigeniaaty\local\devices;
-use factor_oksigeniaaty\local\familyhelp;
-use factor_oksigeniaaty\local\reach;
-use factor_oksigeniaaty\local\recovery;
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\chats;
+use factor_tekoaty\local\devices;
+use factor_tekoaty\local\familyhelp;
+use factor_tekoaty\local\reach;
+use factor_tekoaty\local\recovery;
+use factor_tekoaty\local\request;
 use stdClass;
 use tool_mfa\local\factor\object_factor_base;
 use tool_mfa\plugininfo\factor as states;
@@ -34,7 +34,7 @@ use tool_mfa\plugininfo\factor as states;
  * QR that the app reads, and from which it gets a key of its own; or a chat of Oksigenia Marandu joined with a link of
  * that same page. Whoever only has the password can get a token of the app, but not that key nor that link.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -106,11 +106,11 @@ class factor extends object_factor_base {
             // the session.
             $this->set_state(states::STATE_FAIL);
             $this->increment_lock_counter();
-            redirect(new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/stopped.php'));
+            redirect(new \moodle_url('/admin/tool/mfa/factor/tekoaty/stopped.php'));
         }
 
         // Help asked of the family: by a link with the session key, not by the form, which would count a failure.
-        if (optional_param('oksigeniaatyhelp', 0, PARAM_BOOL) && confirm_sesskey()) {
+        if (optional_param('tekoatyhelp', 0, PARAM_BOOL) && confirm_sesskey()) {
             familyhelp::ask($userid, $sid);
         }
         $help = familyhelp::for_session($userid, $sid);
@@ -119,21 +119,21 @@ class factor extends object_factor_base {
         // A recovery code (eight digits) or the family's (six), typed below the number: spent here, before the form is
         // validated, so that the screen can say what went wrong; a wrong one counts a failure there, as any other.
         $codeerror = '';
-        if ($mform->isSubmitted() && optional_param('oksigeniaatyusecode', 0, PARAM_BOOL) && confirm_sesskey()) {
-            $typed = optional_param('oksigeniaatycode', '', PARAM_RAW_TRIMMED);
+        if ($mform->isSubmitted() && optional_param('tekoatyusecode', 0, PARAM_BOOL) && confirm_sesskey()) {
+            $typed = optional_param('tekoatycode', '', PARAM_RAW_TRIMMED);
             $family = strlen((string) preg_replace('/\D+/', '', $typed)) === 6;
             self::$recovered[$userid] = $typed !== ''
                 && ($family ? familyhelp::spend($userid, $sid, $typed) : recovery::spend($userid, $typed));
             if (!self::$recovered[$userid]) {
                 $wrong = $family ? 'familyhelp:wrong' : 'recovery:wrong';
-                $codeerror = get_string($typed === '' ? 'recovery:empty' : $wrong, 'factor_oksigeniaaty');
+                $codeerror = get_string($typed === '' ? 'recovery:empty' : $wrong, 'factor_tekoaty');
             }
         }
         $reachable = self::reachable($userid);
         $codes = recovery::remaining($userid);
 
         $problem = '';
-        $again = optional_param('oksigeniaatyagain', 0, PARAM_BOOL) && confirm_sesskey();
+        $again = optional_param('tekoatyagain', 0, PARAM_BOOL) && confirm_sesskey();
         // Another one when there is none, or when the person asks for it: the one waiting expired, or never arrived.
         $renew = $again && in_array($request->status ?? '', [request::EXPIRED, request::PENDING], true);
         // None when nothing can reach the person (only their codes are left), or when a code has just passed.
@@ -145,10 +145,10 @@ class factor extends object_factor_base {
                 $request = request::create($userid, $sid, $device, getremoteaddr());
                 if (!reach::send($request, !reach::in_app_window())) {
                     request::expire($request);
-                    $problem = get_string('wait:unsent', 'factor_oksigeniaaty');
+                    $problem = get_string('wait:unsent', 'factor_tekoaty');
                 }
             } else {
-                $problem = get_string('wait:' . $held, 'factor_oksigeniaaty');
+                $problem = get_string('wait:' . $held, 'factor_tekoaty');
                 $request = $request && $request->status !== request::USED ? $request : null;
             }
         }
@@ -160,20 +160,20 @@ class factor extends object_factor_base {
         $sent = $toapp && $tochat ? 'wait:sentboth' : ($toapp ? 'wait:sentapp' : 'wait:sentchat');
         // Sent before the phone answered: the form does not go on, and says why here, where the number is.
         $early = $waiting && $request->status === request::PENDING && $mform->isSubmitted();
-        $checkurl = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/check.php', [
+        $checkurl = new \moodle_url('/admin/tool/mfa/factor/tekoaty/check.php', [
             'r' => $request ? $request->id : 0,
             'sesskey' => sesskey(),
         ]);
         $againurl = new \moodle_url('/admin/tool/mfa/auth.php', [
-            'factorname' => 'oksigeniaaty',
-            'oksigeniaatyagain' => 1,
+            'factorname' => 'tekoaty',
+            'tekoatyagain' => 1,
             'sesskey' => sesskey(),
         ]);
         $context = [
             'code' => $waiting ? (int) $request->code : null,
             'waiting' => $waiting,
             'checkurl' => $waiting ? $checkurl->out(false) : '',
-            'sent' => get_string($sent, 'factor_oksigeniaaty'),
+            'sent' => get_string($sent, 'factor_tekoaty'),
             'expired' => $reachable && !$waiting && $problem === '' && $request && $request->status === request::EXPIRED,
             'againurl' => $againurl->out(false),
             'minutes' => (int) ceil(request::validity() / MINSECS),
@@ -181,25 +181,25 @@ class factor extends object_factor_base {
             // What is left, counted down on the screen and said to a screen reader at two minutes, one and thirty
             // seconds: relative to now, so that the computer's clock does not matter.
             'seconds' => $waiting ? max(0, (int) $request->timecreated + request::validity() - time()) : 0,
-            'lefttext' => get_string('wait:left', 'factor_oksigeniaaty', '%s'),
+            'lefttext' => get_string('wait:left', 'factor_tekoaty', '%s'),
             'says' => json_encode([
-                2 * MINSECS => get_string('wait:saytwo', 'factor_oksigeniaaty'),
-                MINSECS => get_string('wait:sayone', 'factor_oksigeniaaty'),
-                30 => get_string('wait:sayhalf', 'factor_oksigeniaaty'),
+                2 * MINSECS => get_string('wait:saytwo', 'factor_tekoaty'),
+                MINSECS => get_string('wait:sayone', 'factor_tekoaty'),
+                30 => get_string('wait:sayhalf', 'factor_tekoaty'),
             ]),
             'problem' => $problem,
-            'early' => $early ? get_string('error:notapproved', 'factor_oksigeniaaty') : '',
+            'early' => $early ? get_string('error:notapproved', 'factor_tekoaty') : '',
             'reachable' => $reachable,
             'codes' => $codes > 0 || $codeerror !== '' || $helpwaiting,
             'codeerror' => $codeerror,
         ];
         $context += self::family_context($userid, $reachable, $codes, $helpwaiting);
         // Raw, not a static element: the form would put it in a narrow column of a row.
-        $mform->addElement('html', $OUTPUT->render_from_template('factor_oksigeniaaty/login', $context));
+        $mform->addElement('html', $OUTPUT->render_from_template('factor_tekoaty/login', $context));
         // Always: while waiting it asks and goes on by itself; otherwise it hides the form's button, which has nothing
         // to confirm.
-        $script = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/wait.js', [
-            'v' => get_config('factor_oksigeniaaty', 'version'),
+        $script = new \moodle_url('/admin/tool/mfa/factor/tekoaty/wait.js', [
+            'v' => get_config('factor_tekoaty', 'version'),
         ]);
         $PAGE->requires->js($script);
         return $mform;
@@ -218,8 +218,8 @@ class factor extends object_factor_base {
     private static function family_context(int $userid, bool $reachable, int $codes, bool $helpwaiting): array {
         $canask = !$helpwaiting && familyhelp::can_ask($userid);
         $askurl = new \moodle_url('/admin/tool/mfa/auth.php', [
-            'factorname' => 'oksigeniaaty',
-            'oksigeniaatyhelp' => 1,
+            'factorname' => 'tekoaty',
+            'tekoatyhelp' => 1,
             'sesskey' => sesskey(),
         ]);
         $only = '';
@@ -229,11 +229,11 @@ class factor extends object_factor_base {
         return [
             'helpurl' => $canask ? $askurl->out(false) : '',
             'helpwaiting' => $helpwaiting
-                ? get_string('familyhelp:waiting', 'factor_oksigeniaaty', (int) (familyhelp::LIFE / MINSECS)) : '',
-            'onlytext' => $only !== '' ? get_string($only, 'factor_oksigeniaaty') : '',
-            'codelabel' => get_string($helpwaiting ? 'familyhelp:label' : 'recovery:label', 'factor_oksigeniaaty'),
+                ? get_string('familyhelp:waiting', 'factor_tekoaty', (int) (familyhelp::LIFE / MINSECS)) : '',
+            'onlytext' => $only !== '' ? get_string($only, 'factor_tekoaty') : '',
+            'codelabel' => get_string($helpwaiting ? 'familyhelp:label' : 'recovery:label', 'factor_tekoaty'),
             'codeplaceholder' => $helpwaiting ? '000 000' : '0000 0000',
-            'codesummary' => get_string($helpwaiting ? 'familyhelp:summary' : 'recovery:summary', 'factor_oksigeniaaty'),
+            'codesummary' => get_string($helpwaiting ? 'familyhelp:summary' : 'recovery:summary', 'factor_tekoaty'),
         ];
     }
 
@@ -248,15 +248,15 @@ class factor extends object_factor_base {
         if (!empty(self::$recovered[(int) $USER->id])) {
             return [];
         }
-        if (optional_param('oksigeniaatyusecode', 0, PARAM_BOOL)) {
-            return ['oksigeniaatycode' => get_string('recovery:wrong', 'factor_oksigeniaaty')];
+        if (optional_param('tekoatyusecode', 0, PARAM_BOOL)) {
+            return ['tekoatycode' => get_string('recovery:wrong', 'factor_tekoaty')];
         }
         $request = request::for_session((int) $USER->id, request::session_hash());
         $fresh = $request && (int) $request->timeanswered > time() - request::validity();
         if ($fresh && $request->status === request::APPROVED) {
             return [];
         }
-        return ['oksigeniaatywait' => get_string('error:notapproved', 'factor_oksigeniaaty')];
+        return ['tekoatywait' => get_string('error:notapproved', 'factor_tekoaty')];
     }
 
     /**
@@ -302,25 +302,25 @@ class factor extends object_factor_base {
         $chats = count(chats::own((int) $USER->id));
         $parts = [];
         if ($phones) {
-            $parts[] = $phones === 1 ? get_string('accesses:summaryonephone', 'factor_oksigeniaaty')
-                : get_string('accesses:summaryphones', 'factor_oksigeniaaty', $phones);
+            $parts[] = $phones === 1 ? get_string('accesses:summaryonephone', 'factor_tekoaty')
+                : get_string('accesses:summaryphones', 'factor_tekoaty', $phones);
         }
         if ($chats) {
-            $parts[] = $chats === 1 ? get_string('accesses:summaryonechat', 'factor_oksigeniaaty')
-                : get_string('accesses:summarychats', 'factor_oksigeniaaty', $chats);
+            $parts[] = $chats === 1 ? get_string('accesses:summaryonechat', 'factor_tekoaty')
+                : get_string('accesses:summarychats', 'factor_tekoaty', $chats);
         }
         if (count($parts) === 2) {
             $both = (object) ['phones' => $parts[0], 'chats' => $parts[1]];
-            $both = get_string('accesses:summaryboth', 'factor_oksigeniaaty', $both);
-            $text = get_string('manageinfo', 'factor_oksigeniaaty', $both);
+            $both = get_string('accesses:summaryboth', 'factor_tekoaty', $both);
+            $text = get_string('manageinfo', 'factor_tekoaty', $both);
         } else if ($parts) {
-            $text = get_string('manageinfo', 'factor_oksigeniaaty', $parts[0]);
+            $text = get_string('manageinfo', 'factor_tekoaty', $parts[0]);
         } else {
-            $text = get_string('accesses:nophones', 'factor_oksigeniaaty');
+            $text = get_string('accesses:nophones', 'factor_tekoaty');
         }
         $link = \html_writer::link(
-            new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php'),
-            get_string('accesses:title', 'factor_oksigeniaaty')
+            new \moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php'),
+            get_string('accesses:title', 'factor_tekoaty')
         );
         return \html_writer::tag('p', s($text)) . \html_writer::tag('p', $link);
     }
@@ -406,27 +406,27 @@ class factor extends object_factor_base {
             'enrolid' => $enrolid,
             'chats' => chats::join_links((int) $USER->id),
             'ownchats' => chats::own((int) $USER->id),
-            'unlinkurl' => (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/unlinkchat.php'))->out(false),
+            'unlinkurl' => (new \moodle_url('/admin/tool/mfa/factor/tekoaty/unlinkchat.php'))->out(false),
             'sesskey' => sesskey(),
-            'accessesurl' => (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php'))->out(false),
+            'accessesurl' => (new \moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php'))->out(false),
         ];
         $code = self::$enrolcodes[$enrolid] ?? '';
         if ($code !== '') {
-            $url = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/enrol.php', ['c' => $code]);
+            $url = new \moodle_url('/admin/tool/mfa/factor/tekoaty/enrol.php', ['c' => $code]);
             $qrcode = new \core_qrcode($url->out(false));
             $context += [
                 'qr' => 'data:image/png;base64,' . base64_encode($qrcode->getBarcodePngData(6, 6)),
                 'samephone' => reach::app_link($url),
-                'checkurl' => (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/check.php', [
+                'checkurl' => (new \moodle_url('/admin/tool/mfa/factor/tekoaty/check.php', [
                     'e' => $enrolid,
                     'sesskey' => sesskey(),
                 ]))->out(false),
                 'minutes' => (int) (devices::ENROLLIFE / MINSECS),
             ];
         }
-        $mform->addElement('html', $OUTPUT->render_from_template('factor_oksigeniaaty/setup', $context));
-        $PAGE->requires->js(new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/wait.js', [
-            'v' => get_config('factor_oksigeniaaty', 'version'),
+        $mform->addElement('html', $OUTPUT->render_from_template('factor_tekoaty/setup', $context));
+        $PAGE->requires->js(new \moodle_url('/admin/tool/mfa/factor/tekoaty/wait.js', [
+            'v' => get_config('factor_tekoaty', 'version'),
         ]));
         return $mform;
     }
@@ -443,7 +443,7 @@ class factor extends object_factor_base {
         if ($enrol && $enrol->status === devices::DONE && (int) $enrol->toolmfaid > 0) {
             return [];
         }
-        return ['enrolid' => get_string('setup:notyet', 'factor_oksigeniaaty')];
+        return ['enrolid' => get_string('setup:notyet', 'factor_tekoaty')];
     }
 
     /**
@@ -471,7 +471,7 @@ class factor extends object_factor_base {
      * @return string|null
      */
     public function setup_factor_form_submit_button_string(): ?string {
-        return get_string('setup:done', 'factor_oksigeniaaty');
+        return get_string('setup:done', 'factor_tekoaty');
     }
 
     /**
@@ -522,8 +522,8 @@ class factor extends object_factor_base {
      */
     public function get_no_redirect_urls(): array {
         return [
-            new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/check.php'),
-            new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/stopped.php'),
+            new \moodle_url('/admin/tool/mfa/factor/tekoaty/check.php'),
+            new \moodle_url('/admin/tool/mfa/factor/tekoaty/stopped.php'),
         ];
     }
 }

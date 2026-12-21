@@ -1,4 +1,4 @@
-# Approve from the phone (factor_oksigeniaaty)
+# Approve from the phone (factor_tekoaty)
 
 A second factor for Moodle's multi-factor authentication (`tool_mfa`): each sign-in is approved from a notice on the
 phone.
@@ -14,7 +14,7 @@ phone.
 
 - **In the Moodle app**, and in apps built from it, on a phone that gets the site's push notifications. The notice
   opens a page of the app that answers with the app's own session.
-- **On Telegram and WhatsApp**, with [Oksigenia Marandu](https://github.com/OksigeniaSL/moodle-local_oksigeniamarandu)
+- **On Telegram and WhatsApp**, with Marandu
   installed: the same question, with a button for each number. On WhatsApp, only inside the 24 hours of a conversation.
 - **On the web**, from the link of the notice, in another browser where the person is already signed in.
 

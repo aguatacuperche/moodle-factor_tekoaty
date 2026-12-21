@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\output;
+namespace factor_tekoaty\output;
 
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\request;
 
 /**
  * What the phone shows for a request, in the app and on the web: the sign-in and its three numbers while it waits, or
  * what happened to it.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -40,8 +40,8 @@ class approval {
         if (!$request) {
             return [
                 'pending' => false,
-                'title' => get_string('approve:title', 'factor_oksigeniaaty'),
-                'message' => get_string('approve:none', 'factor_oksigeniaaty'),
+                'title' => get_string('approve:title', 'factor_tekoaty'),
+                'message' => get_string('approve:none', 'factor_tekoaty'),
             ];
         }
         if ($request->status === request::PENDING) {
@@ -53,8 +53,8 @@ class approval {
             return [
                 'pending' => true,
                 'requestid' => (int) $request->id,
-                'who' => get_string('approve:who', 'factor_oksigeniaaty', $site),
-                'where' => get_string('where', 'factor_oksigeniaaty', (object) [
+                'who' => get_string('approve:who', 'factor_tekoaty', $site),
+                'where' => get_string('where', 'factor_tekoaty', (object) [
                     'device' => $request->device,
                     'time' => userdate(
                         (int) $request->timecreated,
@@ -65,8 +65,8 @@ class approval {
                 'choices' => $choices,
                 'left' => self::left($request),
                 'typed' => $typed,
-                'nobody' => get_string($typed ? 'approve:nobodytyped' : 'approve:nobody', 'factor_oksigeniaaty'),
-                'formurl' => $web ? (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/approve.php'))->out(false) : '',
+                'nobody' => get_string($typed ? 'approve:nobodytyped' : 'approve:nobody', 'factor_tekoaty'),
+                'formurl' => $web ? (new \moodle_url('/admin/tool/mfa/factor/tekoaty/approve.php'))->out(false) : '',
                 'sesskey' => $web ? sesskey() : '',
             ];
         }
@@ -88,8 +88,8 @@ class approval {
         ];
         return [
             'pending' => false,
-            'title' => get_string($titles[$status] ?? 'approve:title', 'factor_oksigeniaaty'),
-            'message' => get_string('approve:' . $status, 'factor_oksigeniaaty'),
+            'title' => get_string($titles[$status] ?? 'approve:title', 'factor_tekoaty'),
+            'message' => get_string('approve:' . $status, 'factor_tekoaty'),
             'changepassword' => $changepassword,
             'approved' => $status === request::APPROVED,
         ];
@@ -104,11 +104,11 @@ class approval {
     private static function left(\stdClass $request): string {
         $seconds = (int) $request->timecreated + request::validity() - time();
         if ($seconds >= 2 * MINSECS) {
-            return get_string('approve:leftminutes', 'factor_oksigeniaaty', intdiv($seconds, MINSECS));
+            return get_string('approve:leftminutes', 'factor_tekoaty', intdiv($seconds, MINSECS));
         }
         if ($seconds >= MINSECS) {
-            return get_string('approve:leftminute', 'factor_oksigeniaaty');
+            return get_string('approve:leftminute', 'factor_tekoaty');
         }
-        return get_string('approve:leftseconds', 'factor_oksigeniaaty');
+        return get_string('approve:leftseconds', 'factor_tekoaty');
     }
 }

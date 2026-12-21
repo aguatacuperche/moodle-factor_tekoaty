@@ -18,16 +18,16 @@
  * «Your accesses»: the phones and chats that can approve the person's sign-ins, each with a way to take it away, and
  * the sign-ins that asked for approval lately. It waits for the factor like any other page.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\accesses;
+use factor_tekoaty\local\accesses;
 
-$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php'));
+$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php'));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 require_login(null, false);
@@ -35,10 +35,10 @@ if (isguestuser()) {
     throw new require_login_exception('Guests have no accesses');
 }
 
-$title = get_string('accesses:title', 'factor_oksigeniaaty');
+$title = get_string('accesses:title', 'factor_tekoaty');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('factor_oksigeniaaty/accesses', accesses::context((int) $USER->id));
+echo $OUTPUT->render_from_template('factor_tekoaty/accesses', accesses::context((int) $USER->id));
 echo $OUTPUT->footer();

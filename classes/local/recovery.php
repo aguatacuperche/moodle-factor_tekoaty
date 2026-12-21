@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * Recovery codes: ten numbers of eight digits, on paper, for the day the phone is lost or out of battery. Each one
@@ -22,13 +22,13 @@ namespace factor_oksigeniaaty\local;
  * when they are made, to print them; new ones replace the old ones. Using one, or making new ones, is told to the
  * person on every channel, as a new phone is.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class recovery {
     /** @var string The table. */
-    public const TABLE = 'factor_oksigeniaaty_codes';
+    public const TABLE = 'factor_tekoaty_codes';
 
     /** @var int How many codes a person gets. */
     public const COUNT = 10;
@@ -104,7 +104,7 @@ class recovery {
             return false;
         }
         // One at a time per person: the same code typed in two browsers at once passes only one of them.
-        $lock = \core\lock\lock_config::get_lock_factory('factor_oksigeniaaty')->get_lock('recovery' . $userid, 5);
+        $lock = \core\lock\lock_config::get_lock_factory('factor_tekoaty')->get_lock('recovery' . $userid, 5);
         if (!$lock) {
             return false;
         }
@@ -182,19 +182,19 @@ class recovery {
                 'left' => $left,
             ];
             $message = new \core\message\message();
-            $message->component = 'factor_oksigeniaaty';
+            $message->component = 'factor_tekoaty';
             $message->name = 'recovery';
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $user;
             $message->notification = 1;
-            $message->subject = get_string('recovery:' . $what . 'subject', 'factor_oksigeniaaty', $a);
-            $message->fullmessage = get_string('recovery:' . $what . 'body', 'factor_oksigeniaaty', $a);
+            $message->subject = get_string('recovery:' . $what . 'subject', 'factor_tekoaty', $a);
+            $message->fullmessage = get_string('recovery:' . $what . 'body', 'factor_tekoaty', $a);
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = '';
             $message->smallmessage = $message->subject;
-            $message->contexturl = (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php'))->out(false);
-            $message->contexturlname = get_string('accesses:title', 'factor_oksigeniaaty');
-            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_oksigeniaaty')->out(false)];
+            $message->contexturl = (new \moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php'))->out(false);
+            $message->contexturlname = get_string('accesses:title', 'factor_tekoaty');
+            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_tekoaty')->out(false)];
             commonmail::notice($message, commonmail::security($message, $user, $a->site));
             message_send($message);
         } finally {

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 use stdClass;
 
@@ -27,16 +27,16 @@ use stdClass;
  * Each phone is a row of tool_mfa, as the codes app does with its secrets: the multi-factor pages list them, and
  * revoke them, as any other.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class devices {
     /** @var string The factor, in tool_mfa. */
-    public const FACTOR = 'oksigeniaaty';
+    public const FACTOR = 'tekoaty';
 
     /** @var string The codes to register a phone. */
-    public const ENROLTABLE = 'factor_oksigeniaaty_enrol';
+    public const ENROLTABLE = 'factor_tekoaty_enrol';
 
     /** @var int How long a code to register a phone lasts. */
     public const ENROLLIFE = 10 * MINSECS;
@@ -106,7 +106,7 @@ class devices {
     public static function complete(string $code, int $userid, string $label): ?array {
         global $DB;
         $hash = hash('sha256', $code);
-        $lock = \core\lock\lock_config::get_lock_factory('factor_oksigeniaaty')->get_lock('enrol' . $hash, 5);
+        $lock = \core\lock\lock_config::get_lock_factory('factor_tekoaty')->get_lock('enrol' . $hash, 5);
         if (!$lock) {
             return null;
         }
@@ -122,7 +122,7 @@ class devices {
                 'userid' => $userid,
                 'factor' => self::FACTOR,
                 'secret' => $secret,
-                'label' => \core_text::substr($label !== '' ? $label : get_string('label', 'factor_oksigeniaaty'), 0, 100),
+                'label' => \core_text::substr($label !== '' ? $label : get_string('label', 'factor_tekoaty'), 0, 100),
                 'timecreated' => $now,
                 'createdfromip' => getremoteaddr(),
                 'timemodified' => $now,
@@ -206,20 +206,20 @@ class devices {
                 'site' => format_string(get_site()->fullname, true, ['escape' => false]),
             ];
             $message = new \core\message\message();
-            $message->component = 'factor_oksigeniaaty';
+            $message->component = 'factor_tekoaty';
             $message->name = 'newphone';
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $user;
             $message->notification = 1;
-            $message->subject = get_string('newphone:subject', 'factor_oksigeniaaty', $a);
-            $message->fullmessage = get_string('newphone:body', 'factor_oksigeniaaty', $a);
+            $message->subject = get_string('newphone:subject', 'factor_tekoaty', $a);
+            $message->fullmessage = get_string('newphone:body', 'factor_tekoaty', $a);
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = '';
             $message->smallmessage = $message->subject;
-            $message->contexturl = (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php'))->out(false);
-            $message->contexturlname = get_string('newphone:link', 'factor_oksigeniaaty');
+            $message->contexturl = (new \moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php'))->out(false);
+            $message->contexturlname = get_string('newphone:link', 'factor_tekoaty');
             // The app draws its own icon only beside notices of activities; anyone else's, it takes from the notice.
-            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_oksigeniaaty')->out(false)];
+            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_tekoaty')->out(false)];
             commonmail::notice($message, commonmail::security($message, $user, $a->site));
             message_send($message);
         } finally {

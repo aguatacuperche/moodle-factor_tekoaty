@@ -18,7 +18,7 @@
  * In the Moodle app (and in the apps made from it): the page where the phone approves a sign-in, opened by the link of
  * the notice. No entry in the main menu; the handler is there for its init, which registers the link.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $addons = [
-    'factor_oksigeniaaty' => [
+    'factor_tekoaty' => [
         'handlers' => [
             'approve' => [
                 'delegate' => 'CoreMainMenuDelegate',
@@ -40,8 +40,8 @@ $addons = [
             ],
         ],
         'lang' => [
-            ['mobile:title', 'factor_oksigeniaaty'],
-            ['enrol:title', 'factor_oksigeniaaty'],
+            ['mobile:title', 'factor_tekoaty'],
+            ['enrol:title', 'factor_tekoaty'],
         ],
     ],
 ];

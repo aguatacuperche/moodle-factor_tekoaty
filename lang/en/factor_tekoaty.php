@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Strings for factor_oksigeniaaty, in English.
+ * Strings for factor_tekoaty, in English.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -171,26 +171,26 @@ $string['notify:body'] = 'Is it you signing in? {$a}. Tap to approve or stop.';
 $string['notify:link'] = 'Approve or stop';
 $string['notify:subject'] = 'Is it you? Signing in to {$a}';
 $string['pluginname'] = 'Approve from the phone';
-$string['privacy:metadata:factor_oksigeniaaty_codes'] = 'Each recovery code of the person, only a fingerprint of it; kept until new ones are made.';
-$string['privacy:metadata:factor_oksigeniaaty_codes:timecreated'] = 'When it was made.';
-$string['privacy:metadata:factor_oksigeniaaty_codes:timeused'] = 'When it was used.';
-$string['privacy:metadata:factor_oksigeniaaty_codes:userid'] = 'Whose code it is.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol'] = 'Each code to register a phone, kept for a day.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol:status'] = 'Whether it was used.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol:timecreated'] = 'When it was made.';
-$string['privacy:metadata:factor_oksigeniaaty_enrol:userid'] = 'The person whose phone it registers.';
-$string['privacy:metadata:factor_oksigeniaaty_help'] = 'Each time the person asked an adult of their family for a code to sign in, kept for 30 days.';
-$string['privacy:metadata:factor_oksigeniaaty_help:status'] = 'What happened to it.';
-$string['privacy:metadata:factor_oksigeniaaty_help:timecreated'] = 'When it was asked.';
-$string['privacy:metadata:factor_oksigeniaaty_help:userid'] = 'Who asked.';
-$string['privacy:metadata:factor_oksigeniaaty_req'] = 'Each request to approve a sign-in, kept for 30 days so the person can see them in «Your accesses».';
-$string['privacy:metadata:factor_oksigeniaaty_req:device'] = 'The browser and system of the sign-in.';
-$string['privacy:metadata:factor_oksigeniaaty_req:ip'] = 'The address the sign-in came from.';
-$string['privacy:metadata:factor_oksigeniaaty_req:status'] = 'What happened to the request.';
-$string['privacy:metadata:factor_oksigeniaaty_req:timeanswered'] = 'When it was answered.';
-$string['privacy:metadata:factor_oksigeniaaty_req:timecreated'] = 'When it was made.';
-$string['privacy:metadata:factor_oksigeniaaty_req:userid'] = 'The person signing in.';
-$string['privacy:metadata:factor_oksigeniaaty_req:via'] = 'Where it was answered: the app, the web or a chat.';
+$string['privacy:metadata:factor_tekoaty_codes'] = 'Each recovery code of the person, only a fingerprint of it; kept until new ones are made.';
+$string['privacy:metadata:factor_tekoaty_codes:timecreated'] = 'When it was made.';
+$string['privacy:metadata:factor_tekoaty_codes:timeused'] = 'When it was used.';
+$string['privacy:metadata:factor_tekoaty_codes:userid'] = 'Whose code it is.';
+$string['privacy:metadata:factor_tekoaty_enrol'] = 'Each code to register a phone, kept for a day.';
+$string['privacy:metadata:factor_tekoaty_enrol:status'] = 'Whether it was used.';
+$string['privacy:metadata:factor_tekoaty_enrol:timecreated'] = 'When it was made.';
+$string['privacy:metadata:factor_tekoaty_enrol:userid'] = 'The person whose phone it registers.';
+$string['privacy:metadata:factor_tekoaty_help'] = 'Each time the person asked an adult of their family for a code to sign in, kept for 30 days.';
+$string['privacy:metadata:factor_tekoaty_help:status'] = 'What happened to it.';
+$string['privacy:metadata:factor_tekoaty_help:timecreated'] = 'When it was asked.';
+$string['privacy:metadata:factor_tekoaty_help:userid'] = 'Who asked.';
+$string['privacy:metadata:factor_tekoaty_req'] = 'Each request to approve a sign-in, kept for 30 days so the person can see them in «Your accesses».';
+$string['privacy:metadata:factor_tekoaty_req:device'] = 'The browser and system of the sign-in.';
+$string['privacy:metadata:factor_tekoaty_req:ip'] = 'The address the sign-in came from.';
+$string['privacy:metadata:factor_tekoaty_req:status'] = 'What happened to the request.';
+$string['privacy:metadata:factor_tekoaty_req:timeanswered'] = 'When it was answered.';
+$string['privacy:metadata:factor_tekoaty_req:timecreated'] = 'When it was made.';
+$string['privacy:metadata:factor_tekoaty_req:userid'] = 'The person signing in.';
+$string['privacy:metadata:factor_tekoaty_req:via'] = 'Where it was answered: the app, the web or a chat.';
 $string['recovery:create'] = 'Make codes';
 $string['recovery:createnew'] = 'Make new codes';
 $string['recovery:createnewconfirm'] = 'The codes you have will stop working. Print or keep the new ones.';

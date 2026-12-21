@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * Recovery codes: made, spent once, replaced, told to the person, and the sign-in screen that takes them.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \factor_oksigeniaaty\local\recovery
- * @covers     \factor_oksigeniaaty\factor
+ * @covers     \factor_tekoaty\local\recovery
+ * @covers     \factor_tekoaty\factor
  */
 final class recovery_test extends \advanced_testcase {
     /**
@@ -33,7 +33,7 @@ final class recovery_test extends \advanced_testcase {
         parent::setUp();
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');
-        set_config('enabled', 1, 'factor_oksigeniaaty');
+        set_config('enabled', 1, 'factor_tekoaty');
         \core_plugin_manager::reset_caches();
     }
 
@@ -101,7 +101,7 @@ final class recovery_test extends \advanced_testcase {
     public function test_factor(): void {
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
-        $factor = \tool_mfa\plugininfo\factor::get_factor('oksigeniaaty');
+        $factor = \tool_mfa\plugininfo\factor::get_factor('tekoaty');
         $this->assertFalse($factor->has_input());
 
         $other = $this->getDataGenerator()->create_user();

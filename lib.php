@@ -17,7 +17,7 @@
 /**
  * Callbacks of the factor for other plugins.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,7 +29,7 @@
  *
  * @return array
  */
-function factor_oksigeniaaty_oksigeniamarandu_notices(): array {
+function factor_tekoaty_tekomarandu_notices(): array {
     return [
         'login_check' => [
             'examples' => ['Colegio Ejemplo', 'Chrome en Windows, a las 9:41', '42', '17', '85'],
@@ -55,4 +55,14 @@ function factor_oksigeniaaty_oksigeniamarandu_notices(): array {
             'follows' => 'login_check',
         ],
     ];
+}
+
+/**
+ * The old name of factor_tekoaty_tekomarandu_notices(), which Marandu looks for until it moves to its teko name
+ * (shared/nombres-teko.md in hq). Remove with the rest of the double names.
+ *
+ * @return array The same.
+ */
+function factor_tekoaty_oksigeniamarandu_notices(): array {
+    return factor_tekoaty_tekomarandu_notices();
 }

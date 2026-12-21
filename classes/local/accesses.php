@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * «Your accesses»: what can approve a person's sign-ins (their phones and their chats), each with a way to take it
  * away, and the sign-ins that asked for approval lately. Each of those is someone who typed the person's password, so
  * one they do not recognise tells them to change it.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -49,7 +49,7 @@ class accesses {
                 'name' => $name,
                 'since' => self::words((int) $device->timecreated, false),
                 'lastused' => $device->lastverified ? self::words((int) $device->lastverified) : '',
-                'confirm' => get_string('accesses:removephoneconfirm', 'factor_oksigeniaaty', $name),
+                'confirm' => get_string('accesses:removephoneconfirm', 'factor_tekoaty', $name),
             ];
         }
 
@@ -72,11 +72,11 @@ class accesses {
             $line = [
                 'when' => self::words($time),
                 // the hour alone, under the heading of its day
-                'time' => userdate($time, get_string('accesses:timeformat', 'factor_oksigeniaaty')),
+                'time' => userdate($time, get_string('accesses:timeformat', 'factor_tekoaty')),
                 'device' => $record->device,
-                'outcome' => get_string('accesses:' . $outcome, 'factor_oksigeniaaty'),
+                'outcome' => get_string('accesses:' . $outcome, 'factor_tekoaty'),
                 'via' => $record->via !== '' && in_array($outcome, ['approved', 'denied', 'wrong'], true)
-                    ? get_string('accesses:via:' . $record->via, 'factor_oksigeniaaty') : '',
+                    ? get_string('accesses:via:' . $record->via, 'factor_tekoaty') : '',
                 'approved' => $outcome === 'approved',
                 'stopped' => $outcome === 'denied' || $outcome === 'wrong',
                 'waiting' => $outcome === 'pending',
@@ -96,7 +96,7 @@ class accesses {
             }
         }
 
-        $base = '/admin/tool/mfa/factor/oksigeniaaty/';
+        $base = '/admin/tool/mfa/factor/tekoaty/';
         $chats = chats::own($userid);
         $context = [
             'phones' => $phones,
@@ -110,8 +110,8 @@ class accesses {
             'stoppedcount' => $stopped,
             'stoppednote' => self::stoppednote($stopped, $laststopped),
             'allgood' => $approved && !$stopped
-                ? get_string('accesses:allgood', 'factor_oksigeniaaty', (int) (request::KEEP / DAYSECS)) : '',
-            'addurl' => (new \moodle_url('/admin/tool/mfa/action.php', ['action' => 'setup', 'factor' => 'oksigeniaaty']))
+                ? get_string('accesses:allgood', 'factor_tekoaty', (int) (request::KEEP / DAYSECS)) : '',
+            'addurl' => (new \moodle_url('/admin/tool/mfa/action.php', ['action' => 'setup', 'factor' => 'tekoaty']))
                 ->out(false),
             'removephoneurl' => (new \moodle_url($base . 'removephone.php'))->out(false),
             'unlinkurl' => (new \moodle_url($base . 'unlinkchat.php'))->out(false),
@@ -149,11 +149,11 @@ class accesses {
         }
         return [
             'made' => $left->made,
-            'lefttext' => $made ? get_string('recovery:left', 'factor_oksigeniaaty', $left) : '',
+            'lefttext' => $made ? get_string('recovery:left', 'factor_tekoaty', $left) : '',
             'lastused' => $used ? self::words($used) : '',
             'helperstext' => self::helpers($userid),
             'marks' => $marks,
-            'createurl' => (new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/codes.php'))->out(false),
+            'createurl' => (new \moodle_url('/admin/tool/mfa/factor/tekoaty/codes.php'))->out(false),
         ];
     }
 
@@ -171,7 +171,7 @@ class accesses {
                 $names[] = fullname($helper);
             }
         }
-        return $names ? get_string('accesses:helpers', 'factor_oksigeniaaty', implode(', ', $names)) : '';
+        return $names ? get_string('accesses:helpers', 'factor_tekoaty', implode(', ', $names)) : '';
     }
 
     /**
@@ -186,10 +186,10 @@ class accesses {
             return '';
         }
         if ($stopped === 1) {
-            return get_string('accesses:stoppedone', 'factor_oksigeniaaty', self::words($last));
+            return get_string('accesses:stoppedone', 'factor_tekoaty', self::words($last));
         }
         $a = (object) ['count' => $stopped, 'when' => self::words($last)];
-        return get_string('accesses:stoppedmany', 'factor_oksigeniaaty', $a);
+        return get_string('accesses:stoppedmany', 'factor_tekoaty', $a);
     }
 
     /**
@@ -205,14 +205,14 @@ class accesses {
         // a date takes its article («el 21 de noviembre»); today and yesterday do not
         $recent = [userdate(time(), '%Y-%m-%d'), userdate(time() - DAYSECS, '%Y-%m-%d')];
         if (!in_array(userdate($time, '%Y-%m-%d'), $recent, true)) {
-            $day = get_string('accesses:onday', 'factor_oksigeniaaty', self::day($time));
+            $day = get_string('accesses:onday', 'factor_tekoaty', self::day($time));
         }
         if (!$hour) {
             return $day;
         }
-        return get_string('accesses:at', 'factor_oksigeniaaty', (object) [
+        return get_string('accesses:at', 'factor_tekoaty', (object) [
             'day' => $day,
-            'time' => userdate($time, get_string('accesses:timeformat', 'factor_oksigeniaaty')),
+            'time' => userdate($time, get_string('accesses:timeformat', 'factor_tekoaty')),
         ]);
     }
 
@@ -225,13 +225,13 @@ class accesses {
     public static function day(int $time): string {
         $date = userdate($time, '%Y-%m-%d');
         if ($date === userdate(time(), '%Y-%m-%d')) {
-            return get_string('accesses:today', 'factor_oksigeniaaty');
+            return get_string('accesses:today', 'factor_tekoaty');
         }
         if ($date === userdate(time() - DAYSECS, '%Y-%m-%d')) {
-            return get_string('accesses:yesterday', 'factor_oksigeniaaty');
+            return get_string('accesses:yesterday', 'factor_tekoaty');
         }
         $format = userdate($time, '%Y') === userdate(time(), '%Y') ? 'accesses:dateformat' : 'accesses:dateformatyear';
-        return userdate($time, get_string($format, 'factor_oksigeniaaty'));
+        return userdate($time, get_string($format, 'factor_tekoaty'));
     }
 
     /**
@@ -242,18 +242,18 @@ class accesses {
      * @return string Empty when nothing does.
      */
     private static function approvers(int $phones, int $chats): string {
-        $p = $phones === 1 ? get_string('accesses:summaryonephone', 'factor_oksigeniaaty')
-            : get_string('accesses:summaryphones', 'factor_oksigeniaaty', $phones);
-        $c = $chats === 1 ? get_string('accesses:summaryonechat', 'factor_oksigeniaaty')
-            : get_string('accesses:summarychats', 'factor_oksigeniaaty', $chats);
+        $p = $phones === 1 ? get_string('accesses:summaryonephone', 'factor_tekoaty')
+            : get_string('accesses:summaryphones', 'factor_tekoaty', $phones);
+        $c = $chats === 1 ? get_string('accesses:summaryonechat', 'factor_tekoaty')
+            : get_string('accesses:summarychats', 'factor_tekoaty', $chats);
         if (!$phones && !$chats) {
             return '';
         }
         $what = $phones ? $p : $c;
         if ($phones && $chats) {
-            $what = get_string('accesses:summaryboth', 'factor_oksigeniaaty', (object) ['phones' => $p, 'chats' => $c]);
+            $what = get_string('accesses:summaryboth', 'factor_tekoaty', (object) ['phones' => $p, 'chats' => $c]);
         }
-        return get_string('accesses:approvers', 'factor_oksigeniaaty', $what);
+        return get_string('accesses:approvers', 'factor_tekoaty', $what);
     }
 
     /**

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.16-dev (22 December 2026)
+
+- The factor is now `factor_tekoaty`, a name without any company's: until 21 December 2026 it was `factor_oksigeniaaty`.
+  On a site with the old factor, the install moves everything to the new name, with the same ids: its tables (each
+  person's phones, the requests and the recovery codes), settings (on or off, and its weight), files, tasks, user
+  preferences, notifications and web service functions, and each person's phones and secrets in tool_mfa, which keeps a
+  factor by its short name. Then the old plugin is uninstalled.
+- The approval screen the app keeps until it loads the new one still works: the web service functions answer to their
+  old names, and the links to approve or to add a phone open with either address.
+- The factor calls Marandu by its new class, or by the old one on a site that still has it, listens to its hook with
+  both names (each answer once), and answers to Marandu's callback with both suffixes.
+
 ## 0.2.15-dev (21 December 2026)
 
 - What people see names no company: the settings say Marandu and Family by their names alone.

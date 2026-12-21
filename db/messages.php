@@ -17,7 +17,7 @@
 /**
  * The notice that asks the phone to approve a sign-in.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -33,6 +33,7 @@ $messageproviders = [
             'airnotifier' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'email' => MESSAGE_DISALLOWED,
+            'tekomarandu' => MESSAGE_DISALLOWED,
             'oksigeniamarandu' => MESSAGE_DISALLOWED,
         ],
     ],

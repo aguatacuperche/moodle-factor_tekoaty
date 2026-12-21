@@ -19,20 +19,20 @@
  * already in, with the factor passed. The browser that is signing in cannot answer here its own request, nor that of
  * any other browser still waiting for the factor: this page waits for the factor like any other.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\request;
-use factor_oksigeniaaty\output\approval;
+use factor_tekoaty\local\request;
+use factor_tekoaty\output\approval;
 
 $id = optional_param('r', 0, PARAM_INT);
 $choice = optional_param('choice', '', PARAM_ALPHANUM);
 
-$url = new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/approve.php', $id ? ['r' => $id] : []);
+$url = new moodle_url('/admin/tool/mfa/factor/tekoaty/approve.php', $id ? ['r' => $id] : []);
 $PAGE->set_url($url);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
@@ -48,10 +48,10 @@ if ($choice !== '' && $id) {
 }
 
 $request = $id ? request::get($id, (int) $USER->id) : request::latest((int) $USER->id);
-$title = get_string('approve:title', 'factor_oksigeniaaty');
+$title = get_string('approve:title', 'factor_tekoaty');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('factor_oksigeniaaty/approve', approval::context($request, $USER, true));
+echo $OUTPUT->render_from_template('factor_tekoaty/approve', approval::context($request, $USER, true));
 echo $OUTPUT->footer();

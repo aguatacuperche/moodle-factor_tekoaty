@@ -14,26 +14,26 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty;
+namespace factor_tekoaty;
 
-use factor_oksigeniaaty\local\chats;
-use factor_oksigeniaaty\local\devices;
-use factor_oksigeniaaty\local\reach;
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\chats;
+use factor_tekoaty\local\devices;
+use factor_tekoaty\local\reach;
+use factor_tekoaty\local\request;
 
 /**
  * The requests to approve a sign-in: the numbers, the answers, the time, the limits and who reaches them.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \factor_oksigeniaaty\local\request
- * @covers     \factor_oksigeniaaty\local\reach
- * @covers     \factor_oksigeniaaty\local\chats
- * @covers     \factor_oksigeniaaty\local\devices
- * @covers     \factor_oksigeniaaty\external\answer
- * @covers     \factor_oksigeniaaty\external\enrol
- * @covers     \factor_oksigeniaaty\api
+ * @covers     \factor_tekoaty\local\request
+ * @covers     \factor_tekoaty\local\reach
+ * @covers     \factor_tekoaty\local\chats
+ * @covers     \factor_tekoaty\local\devices
+ * @covers     \factor_tekoaty\external\answer
+ * @covers     \factor_tekoaty\external\enrol
+ * @covers     \factor_tekoaty\api
  */
 final class request_test extends \advanced_testcase {
     /**
@@ -43,7 +43,7 @@ final class request_test extends \advanced_testcase {
         parent::setUp();
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');
-        set_config('enabled', 1, 'factor_oksigeniaaty');
+        set_config('enabled', 1, 'factor_tekoaty');
         \core_plugin_manager::reset_caches();
     }
 
@@ -108,10 +108,10 @@ final class request_test extends \advanced_testcase {
         $this->assertSame(chats::NOTICE_TYPED, chats::notice((int) $admin->id));
 
         $request = request::create((int) $admin->id, 'a', 'Chrome on Windows', '10.0.0.1');
-        $context = \factor_oksigeniaaty\output\approval::context($request, $admin, true);
+        $context = \factor_tekoaty\output\approval::context($request, $admin, true);
         $this->assertTrue($context['typed']);
-        $this->assertSame(get_string('approve:nobodytyped', 'factor_oksigeniaaty'), $context['nobody']);
-        $this->assertFalse(\factor_oksigeniaaty\output\approval::context(
+        $this->assertSame(get_string('approve:nobodytyped', 'factor_tekoaty'), $context['nobody']);
+        $this->assertFalse(\factor_tekoaty\output\approval::context(
             request::create((int) $user->id, 'b', 'Chrome on Windows', '10.0.0.1'),
             $user,
             true
@@ -230,7 +230,7 @@ final class request_test extends \advanced_testcase {
         // In the app's own window, the app does not count: its notice would open under the window.
         $this->assertFalse(reach::any($userid, false));
 
-        set_user_preference('message_provider_factor_oksigeniaaty_approval_enabled', 'popup', $userid);
+        set_user_preference('message_provider_factor_tekoaty_approval_enabled', 'popup', $userid);
         $this->assertFalse(reach::app($userid));
     }
 
@@ -273,7 +273,7 @@ final class request_test extends \advanced_testcase {
         $this->assertTrue(reach::send($request));
         $messages = $sink->get_messages();
         $this->assertCount(1, $messages);
-        $this->assertSame('factor_oksigeniaaty', $messages[0]->component);
+        $this->assertSame('factor_tekoaty', $messages[0]->component);
         $this->assertSame('approval', $messages[0]->eventtype);
         $this->assertStringContainsString('approve.php?r=' . $request->id, $messages[0]->contexturl);
         $this->assertStringContainsString('Chrome on Windows', $messages[0]->smallmessage);
@@ -346,12 +346,12 @@ final class request_test extends \advanced_testcase {
         $request = request::create($userid, 'a', 'Chrome on Windows', '10.0.0.1');
         $choice = (string) $request->code;
 
-        $result = \factor_oksigeniaaty\external\answer::execute((int) $request->id, $choice, $device, base64_encode('nothing'));
+        $result = \factor_tekoaty\external\answer::execute((int) $request->id, $choice, $device, base64_encode('nothing'));
         $this->assertSame('notenrolled', $result['status']);
         $this->assertSame(request::PENDING, request::get((int) $request->id, $userid)->status);
 
         $proof = base64_encode(hash_hmac('sha256', $request->id . ':' . $choice, base64_decode($secret), true));
-        $result = \factor_oksigeniaaty\external\answer::execute((int) $request->id, $choice, $device, $proof);
+        $result = \factor_tekoaty\external\answer::execute((int) $request->id, $choice, $device, $proof);
         $this->assertSame(request::APPROVED, $result['status']);
     }
 
@@ -394,7 +394,7 @@ final class request_test extends \advanced_testcase {
         devices::new_enrolment($userid);
         request::create($userid, 'a', 'Chrome on Windows', '10.0.0.1');
 
-        \factor_oksigeniaaty\api::account_reassigned($userid);
+        \factor_tekoaty\api::account_reassigned($userid);
 
         $this->assertSame([], devices::active($userid));
         $this->assertNull(request::latest($userid));
@@ -404,10 +404,10 @@ final class request_test extends \advanced_testcase {
      * What the chat answers for each state.
      */
     public function test_chat_replies(): void {
-        $this->assertSame(get_string('approve:approved', 'factor_oksigeniaaty'), chats::reply(request::APPROVED));
-        $this->assertSame(get_string('approve:approved', 'factor_oksigeniaaty'), chats::reply(request::USED));
-        $this->assertSame(get_string('approve:denied', 'factor_oksigeniaaty'), chats::reply(request::DENIED));
-        $this->assertSame(get_string('approve:none', 'factor_oksigeniaaty'), chats::reply(''));
+        $this->assertSame(get_string('approve:approved', 'factor_tekoaty'), chats::reply(request::APPROVED));
+        $this->assertSame(get_string('approve:approved', 'factor_tekoaty'), chats::reply(request::USED));
+        $this->assertSame(get_string('approve:denied', 'factor_tekoaty'), chats::reply(request::DENIED));
+        $this->assertSame(get_string('approve:none', 'factor_tekoaty'), chats::reply(''));
     }
 
     /**
@@ -422,6 +422,6 @@ final class request_test extends \advanced_testcase {
             . 'AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'));
         $this->assertSame('Firefox on Linux', request::describe('Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 '
             . 'Firefox/120.0'));
-        $this->assertSame(get_string('device:unknown', 'factor_oksigeniaaty'), request::describe(''));
+        $this->assertSame(get_string('device:unknown', 'factor_tekoaty'), request::describe(''));
     }
 }

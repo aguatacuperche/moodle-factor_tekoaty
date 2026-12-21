@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty;
+namespace factor_tekoaty;
 
-use factor_oksigeniaaty\local\devices;
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\devices;
+use factor_tekoaty\local\request;
 
 /**
  * What other plugins and the site's scripts may call.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

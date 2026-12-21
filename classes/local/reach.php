@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * Where a request reaches the person: the phone with the app, through the site's push notices, and the chats of
  * Oksigenia Marandu.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -78,7 +78,7 @@ class reach {
         if (!$DB->record_exists('user_devices', ['userid' => $userid])) {
             return false;
         }
-        $chosen = get_user_preferences('message_provider_factor_oksigeniaaty_approval_enabled', null, $userid);
+        $chosen = get_user_preferences('message_provider_factor_tekoaty_approval_enabled', null, $userid);
         return $chosen === null || in_array('airnotifier', explode(',', (string) $chosen), true);
     }
 
@@ -114,7 +114,7 @@ class reach {
     private static function deliver(\stdClass $request, \stdClass $user, bool $toapp): bool {
         global $OUTPUT;
 
-        $where = get_string('where', 'factor_oksigeniaaty', (object) [
+        $where = get_string('where', 'factor_tekoaty', (object) [
             'device' => $request->device,
             'time' => userdate(
                 (int) $request->timecreated,
@@ -124,23 +124,23 @@ class reach {
         ]);
         $sent = false;
         if ($toapp && self::app((int) $request->userid)) {
-            $url = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/approve.php', ['r' => $request->id]);
+            $url = new \moodle_url('/admin/tool/mfa/factor/tekoaty/approve.php', ['r' => $request->id]);
             $site = format_string(get_site()->fullname, true, ['escape' => false]);
             $message = new \core\message\message();
-            $message->component = 'factor_oksigeniaaty';
+            $message->component = 'factor_tekoaty';
             $message->name = 'approval';
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $user;
             $message->notification = 1;
-            $message->subject = get_string('notify:subject', 'factor_oksigeniaaty', $site);
-            $message->smallmessage = get_string('notify:body', 'factor_oksigeniaaty', $where);
+            $message->subject = get_string('notify:subject', 'factor_tekoaty', $site);
+            $message->smallmessage = get_string('notify:body', 'factor_tekoaty', $where);
             $message->fullmessage = $message->smallmessage;
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = '';
             $message->contexturl = $url->out(false);
-            $message->contexturlname = get_string('notify:link', 'factor_oksigeniaaty');
+            $message->contexturlname = get_string('notify:link', 'factor_tekoaty');
             // The app draws its own icon only beside notices of activities; anyone else's, it takes from the notice.
-            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_oksigeniaaty')->out(false)];
+            $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'factor_tekoaty')->out(false)];
             $sent = (bool) message_send($message);
         }
         return chats::ask($request, $where) > 0 || $sent;

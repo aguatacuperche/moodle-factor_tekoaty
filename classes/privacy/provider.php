@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\privacy;
+namespace factor_tekoaty\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -27,7 +27,7 @@ use core_privacy\local\request\writer;
 /**
  * The requests to approve a sign-in, in the user's context. They are kept for 30 days, for «Your accesses».
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,16 +36,16 @@ class provider implements
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
     /** @var string The table. */
-    private const TABLE = 'factor_oksigeniaaty_req';
+    private const TABLE = 'factor_tekoaty_req';
 
     /** @var string The codes to register a phone. */
-    private const ENROL = 'factor_oksigeniaaty_enrol';
+    private const ENROL = 'factor_tekoaty_enrol';
 
     /** @var string The recovery codes. */
-    private const CODES = 'factor_oksigeniaaty_codes';
+    private const CODES = 'factor_tekoaty_codes';
 
     /** @var string The help asked of the family. */
-    private const HELP = 'factor_oksigeniaaty_help';
+    private const HELP = 'factor_tekoaty_help';
 
     /**
      * What is stored.
@@ -159,7 +159,7 @@ class provider implements
             }
             if ($requests || $codes || $help) {
                 writer::with_context($context)->export_data(
-                    [get_string('pluginname', 'factor_oksigeniaaty')],
+                    [get_string('pluginname', 'factor_tekoaty')],
                     (object) ['requests' => $requests, 'recoverycodes' => $codes, 'familyhelp' => $help]
                 );
             }

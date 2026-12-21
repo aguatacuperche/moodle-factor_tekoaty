@@ -18,17 +18,17 @@
  * The page an adult of the family opens from the notice: the code to tell the person who asked, in person or on the
  * phone, and «They did not ask me», which stops it. It waits for the adult's own sign-in and factor like any page.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\familyhelp;
+use factor_tekoaty\local\familyhelp;
 
 $id = required_param('h', PARAM_INT);
-$url = new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/help.php', ['h' => $id]);
+$url = new moodle_url('/admin/tool/mfa/factor/tekoaty/help.php', ['h' => $id]);
 $PAGE->set_url($url);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
@@ -40,7 +40,7 @@ if (isguestuser()) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && optional_param('refuse', 0, PARAM_BOOL)) {
     require_sesskey();
     $done = familyhelp::refuse($id, (int) $USER->id);
-    $message = $done ? get_string('familyhelp:refuseddone', 'factor_oksigeniaaty') : '';
+    $message = $done ? get_string('familyhelp:refuseddone', 'factor_tekoaty') : '';
     redirect($url, $message, null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
@@ -62,13 +62,13 @@ $context = [
 if ($context['waiting']) {
     $context['code'] = substr($help->code, 0, 3) . ' ' . substr($help->code, 3);
     $minutes = (int) ceil(((int) $help->timeexpires - time()) / MINSECS);
-    $context['left'] = $minutes > 1 ? get_string('familyhelp:leftminutes', 'factor_oksigeniaaty', $minutes)
-        : get_string('familyhelp:leftminute', 'factor_oksigeniaaty');
+    $context['left'] = $minutes > 1 ? get_string('familyhelp:leftminutes', 'factor_tekoaty', $minutes)
+        : get_string('familyhelp:leftminute', 'factor_tekoaty');
 }
 
-$title = get_string('familyhelp:title', 'factor_oksigeniaaty');
+$title = get_string('familyhelp:title', 'factor_tekoaty');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('factor_oksigeniaaty/help', $context);
+echo $OUTPUT->render_from_template('factor_tekoaty/help', $context);
 echo $OUTPUT->footer();

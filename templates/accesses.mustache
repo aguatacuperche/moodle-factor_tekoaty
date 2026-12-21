@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template factor_oksigeniaaty/accesses
+    @template factor_tekoaty/accesses
 
     «Your accesses». It has to feel «this is under control». At the top, the state in
     a line or two: what approves the person's sign-ins and, when one was stopped, a calm amber note with «Change your
@@ -44,7 +44,7 @@
         "chats": [{"id": 7, "name": "Telegram (Ana)", "since": "el 21 de noviembre", "channel": "telegram"}],
         "chatsupported": true,
         "recovery": {"made": "el 22 de noviembre", "lefttext": "Te quedan 7 de 10, creados el 22 de noviembre.",
-            "lastused": "hoy a las 09:40", "helperstext": "", "createurl": "https://example.com/admin/tool/mfa/factor/oksigeniaaty/codes.php",
+            "lastused": "hoy a las 09:40", "helperstext": "", "createurl": "https://example.com/admin/tool/mfa/factor/tekoaty/codes.php",
             "marks": [{"used": true}, {"used": true}, {"used": true}, {"used": false}, {"used": false}, {"used": false},
                 {"used": false}, {"used": false}, {"used": false}, {"used": false}]},
         "historydays": [
@@ -54,31 +54,31 @@
                 "via": "por Telegram", "approved": false, "stopped": true, "waiting": false, "expired": false}]}
         ],
         "days": 30,
-        "addurl": "https://example.com/admin/tool/mfa/action.php?action=setup&factor=oksigeniaaty",
-        "removephoneurl": "https://example.com/admin/tool/mfa/factor/oksigeniaaty/removephone.php",
-        "unlinkurl": "https://example.com/admin/tool/mfa/factor/oksigeniaaty/unlinkchat.php",
+        "addurl": "https://example.com/admin/tool/mfa/action.php?action=setup&factor=tekoaty",
+        "removephoneurl": "https://example.com/admin/tool/mfa/factor/tekoaty/removephone.php",
+        "unlinkurl": "https://example.com/admin/tool/mfa/factor/tekoaty/unlinkchat.php",
         "sesskey": "x",
         "passwordurl": "https://example.com/login/change_password.php"
     }
 }}
-<div class="factor-oksigeniaaty-accesses">
+<div class="factor-tekoaty-accesses">
     <div class="fo-estado{{#stoppednote}} fo-estado-aviso{{/stoppednote}}" role="status">
         <span class="fo-estado-icono" aria-hidden="true">{{^stoppednote}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>{{/stoppednote}}{{#stoppednote}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>{{/stoppednote}}</span>
         <div class="fo-estado-texto">
             {{#approvers}}<p class="fo-estado-quien">{{approvers}}</p>{{/approvers}}
-            {{^approvers}}<p class="fo-estado-quien">{{#str}} accesses:nophones, factor_oksigeniaaty {{/str}}</p>{{/approvers}}
+            {{^approvers}}<p class="fo-estado-quien">{{#str}} accesses:nophones, factor_tekoaty {{/str}}</p>{{/approvers}}
             {{#allgood}}<p class="fo-estado-linea">{{allgood}}</p>{{/allgood}}
             {{#stoppednote}}<p class="fo-estado-linea fo-estado-parada">{{stoppednote}}</p>{{/stoppednote}}
         </div>
         {{#stoppednote}}{{#passwordurl}}
-        <a class="btn btn-warning fo-estado-boton" href="{{passwordurl}}">{{#str}} approve:changepassword, factor_oksigeniaaty {{/str}}</a>
+        <a class="btn btn-warning fo-estado-boton" href="{{passwordurl}}">{{#str}} approve:changepassword, factor_tekoaty {{/str}}</a>
         {{/passwordurl}}{{/stoppednote}}
     </div>
 
     <div class="fo-columnas">
         <div class="fo-columna">
-            <section class="fo-caja" aria-labelledby="factor-oksigeniaaty-phones">
-                <h3 class="fo-caja-titulo" id="factor-oksigeniaaty-phones"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>{{#str}} accesses:phones, factor_oksigeniaaty {{/str}}</h3>
+            <section class="fo-caja" aria-labelledby="factor-tekoaty-phones">
+                <h3 class="fo-caja-titulo" id="factor-tekoaty-phones"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>{{#str}} accesses:phones, factor_tekoaty {{/str}}</h3>
                 {{#phones.0}}
                 <ul class="fo-lista">
                     {{#phones}}
@@ -86,18 +86,18 @@
                         <span class="fo-cosa fo-cosa-movil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
                         <div class="fo-fila-texto">
                             <strong>{{name}}</strong>
-                            <small>{{#str}} accesses:since, factor_oksigeniaaty, {{since}} {{/str}}</small>
-                            <small>{{#lastused}}{{#str}} accesses:lastused, factor_oksigeniaaty, {{lastused}} {{/str}}{{/lastused}}{{^lastused}}{{#str}} accesses:neverused, factor_oksigeniaaty {{/str}}{{/lastused}}</small>
+                            <small>{{#str}} accesses:since, factor_tekoaty, {{since}} {{/str}}</small>
+                            <small>{{#lastused}}{{#str}} accesses:lastused, factor_tekoaty, {{lastused}} {{/str}}{{/lastused}}{{^lastused}}{{#str}} accesses:neverused, factor_tekoaty {{/str}}{{/lastused}}</small>
                         </div>
                         <form method="post" action="{{removephoneurl}}" class="fo-fila-accion">
                             <input type="hidden" name="sesskey" value="{{sesskey}}">
                             <input type="hidden" name="id" value="{{id}}">
                             <button type="submit" class="btn btn-outline-danger btn-sm"
                                 data-modal="confirmation" data-modal-type="delete"
-                                data-modal-title-str='["accesses:removephone", "factor_oksigeniaaty"]'
+                                data-modal-title-str='["accesses:removephone", "factor_tekoaty"]'
                                 data-modal-content="{{confirm}}"
-                                data-modal-yes-button-str='["accesses:removephone", "factor_oksigeniaaty"]'>
-                                {{#str}} accesses:removephone, factor_oksigeniaaty {{/str}}
+                                data-modal-yes-button-str='["accesses:removephone", "factor_tekoaty"]'>
+                                {{#str}} accesses:removephone, factor_tekoaty {{/str}}
                             </button>
                         </form>
                     </li>
@@ -105,27 +105,27 @@
                 </ul>
                 {{/phones.0}}
                 {{^phones.0}}
-                <p class="fo-vacio">{{#str}} accesses:nophones, factor_oksigeniaaty {{/str}}</p>
+                <p class="fo-vacio">{{#str}} accesses:nophones, factor_tekoaty {{/str}}</p>
                 {{/phones.0}}
-                <a class="btn btn-outline-primary btn-sm fo-anadir" href="{{addurl}}">{{#str}} accesses:addphone, factor_oksigeniaaty {{/str}}</a>
+                <a class="btn btn-outline-primary btn-sm fo-anadir" href="{{addurl}}">{{#str}} accesses:addphone, factor_tekoaty {{/str}}</a>
             </section>
 
             {{#chats.0}}
-            <section class="fo-caja" aria-labelledby="factor-oksigeniaaty-chats">
-                <h3 class="fo-caja-titulo" id="factor-oksigeniaaty-chats"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9h1a1 1 0 0 1 1 1v7l-3-2h-6"/></svg>{{#str}} accesses:chats, factor_oksigeniaaty {{/str}}</h3>
+            <section class="fo-caja" aria-labelledby="factor-tekoaty-chats">
+                <h3 class="fo-caja-titulo" id="factor-tekoaty-chats"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9h1a1 1 0 0 1 1 1v7l-3-2h-6"/></svg>{{#str}} accesses:chats, factor_tekoaty {{/str}}</h3>
                 <ul class="fo-lista">
                     {{#chats}}
                     <li class="fo-fila">
                         <span class="fo-cosa fo-canal-{{channel}}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span>
                         <div class="fo-fila-texto">
                             <strong>{{name}}</strong>
-                            <small>{{#str}} accesses:chatsince, factor_oksigeniaaty, {{since}} {{/str}}</small>
+                            <small>{{#str}} accesses:chatsince, factor_tekoaty, {{since}} {{/str}}</small>
                         </div>
                         <form method="post" action="{{unlinkurl}}" class="fo-fila-accion">
                             <input type="hidden" name="sesskey" value="{{sesskey}}">
                             <input type="hidden" name="id" value="{{id}}">
                             <input type="hidden" name="back" value="accesses">
-                            <button type="submit" class="btn btn-outline-danger btn-sm">{{#str}} setup:remove, factor_oksigeniaaty {{/str}}</button>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">{{#str}} setup:remove, factor_tekoaty {{/str}}</button>
                         </form>
                     </li>
                     {{/chats}}
@@ -134,17 +134,17 @@
             {{/chats.0}}
 
             {{#recovery}}
-            <section class="fo-caja" aria-labelledby="factor-oksigeniaaty-recovery">
-                <h3 class="fo-caja-titulo" id="factor-oksigeniaaty-recovery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>{{#str}} recovery:title, factor_oksigeniaaty {{/str}}</h3>
+            <section class="fo-caja" aria-labelledby="factor-tekoaty-recovery">
+                <h3 class="fo-caja-titulo" id="factor-tekoaty-recovery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>{{#str}} recovery:title, factor_tekoaty {{/str}}</h3>
                 <div class="fo-fila fo-recuperar">
                     <div class="fo-fila-texto">
                         {{#made}}
                         <strong>{{lefttext}}</strong>
                         <span class="fo-bono" aria-hidden="true">{{#marks}}<i class="{{#used}}fo-usado{{/used}}"></i>{{/marks}}</span>
-                        {{#lastused}}<small>{{#str}} recovery:lastused, factor_oksigeniaaty, {{lastused}} {{/str}}</small>{{/lastused}}
+                        {{#lastused}}<small>{{#str}} recovery:lastused, factor_tekoaty, {{lastused}} {{/str}}</small>{{/lastused}}
                         {{/made}}
-                        {{^made}}<strong>{{#str}} recovery:none, factor_oksigeniaaty {{/str}}</strong>{{/made}}
-                        <small>{{#str}} recovery:intro, factor_oksigeniaaty {{/str}}</small>
+                        {{^made}}<strong>{{#str}} recovery:none, factor_tekoaty {{/str}}</strong>{{/made}}
+                        <small>{{#str}} recovery:intro, factor_tekoaty {{/str}}</small>
                         {{#helperstext}}<small class="fo-ayudan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.4 2.5-6 5.5-6s5.5 2.6 5.5 6"/><path d="M14 20c.2-2.8 1.4-4.8 3-4.8 2 0 3.5 2.2 3.5 4.8"/></svg><span>{{helperstext}}</span></small>{{/helperstext}}
                     </div>
                     <form method="post" action="{{createurl}}" class="fo-fila-accion">
@@ -152,14 +152,14 @@
                         {{#made}}
                         <button type="submit" class="btn btn-outline-primary btn-sm"
                             data-modal="confirmation"
-                            data-modal-title-str='["recovery:createnew", "factor_oksigeniaaty"]'
-                            data-modal-content-str='["recovery:createnewconfirm", "factor_oksigeniaaty"]'
-                            data-modal-yes-button-str='["recovery:createnew", "factor_oksigeniaaty"]'>
-                            {{#str}} recovery:createnew, factor_oksigeniaaty {{/str}}
+                            data-modal-title-str='["recovery:createnew", "factor_tekoaty"]'
+                            data-modal-content-str='["recovery:createnewconfirm", "factor_tekoaty"]'
+                            data-modal-yes-button-str='["recovery:createnew", "factor_tekoaty"]'>
+                            {{#str}} recovery:createnew, factor_tekoaty {{/str}}
                         </button>
                         {{/made}}
                         {{^made}}
-                        <button type="submit" class="btn btn-primary btn-sm">{{#str}} recovery:create, factor_oksigeniaaty {{/str}}</button>
+                        <button type="submit" class="btn btn-primary btn-sm">{{#str}} recovery:create, factor_tekoaty {{/str}}</button>
                         {{/made}}
                     </form>
                 </div>
@@ -167,10 +167,10 @@
             {{/recovery}}
         </div>
 
-        <section class="fo-caja fo-entradas" aria-labelledby="factor-oksigeniaaty-history">
-            <h3 class="fo-caja-titulo" id="factor-oksigeniaaty-history"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{{#str}} accesses:history, factor_oksigeniaaty {{/str}}</h3>
+        <section class="fo-caja fo-entradas" aria-labelledby="factor-tekoaty-history">
+            <h3 class="fo-caja-titulo" id="factor-tekoaty-history"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{{#str}} accesses:history, factor_tekoaty {{/str}}</h3>
             {{#historydays.0}}
-            <p class="fo-intro">{{#str}} accesses:historyintro, factor_oksigeniaaty, {{days}} {{/str}}</p>
+            <p class="fo-intro">{{#str}} accesses:historyintro, factor_tekoaty, {{days}} {{/str}}</p>
             {{#historydays}}
             <h4 class="fo-dia">{{label}}</h4>
             <ol class="fo-linea">
@@ -185,7 +185,7 @@
             {{/historydays}}
             {{/historydays.0}}
             {{^historydays.0}}
-            <p class="fo-vacio">{{#str}} accesses:nohistory, factor_oksigeniaaty, {{days}} {{/str}}</p>
+            <p class="fo-vacio">{{#str}} accesses:nohistory, factor_tekoaty, {{days}} {{/str}}</p>
             {{/historydays.0}}
         </section>
     </div>

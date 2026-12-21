@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\task;
+namespace factor_tekoaty\task;
 
 /**
  * Every hour, the requests and the codes older than a day go: nobody keeps the browser and the address of a sign-in
  * longer than that, also for whoever does not sign in again.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,7 +31,7 @@ class cleanup extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name(): string {
-        return get_string('task:cleanup', 'factor_oksigeniaaty');
+        return get_string('task:cleanup', 'factor_tekoaty');
     }
 
     /**
@@ -40,10 +40,10 @@ class cleanup extends \core\task\scheduled_task {
      */
     public function execute(): void {
         global $DB;
-        $before = time() - \factor_oksigeniaaty\local\request::KEEP;
-        $DB->delete_records_select(\factor_oksigeniaaty\local\request::TABLE, 'timecreated < ?', [$before]);
-        $DB->delete_records_select(\factor_oksigeniaaty\local\familyhelp::TABLE, 'timecreated < ?', [$before]);
-        $before = time() - \factor_oksigeniaaty\local\devices::ENROLKEEP;
-        $DB->delete_records_select(\factor_oksigeniaaty\local\devices::ENROLTABLE, 'timecreated < ?', [$before]);
+        $before = time() - \factor_tekoaty\local\request::KEEP;
+        $DB->delete_records_select(\factor_tekoaty\local\request::TABLE, 'timecreated < ?', [$before]);
+        $DB->delete_records_select(\factor_tekoaty\local\familyhelp::TABLE, 'timecreated < ?', [$before]);
+        $before = time() - \factor_tekoaty\local\devices::ENROLKEEP;
+        $DB->delete_records_select(\factor_tekoaty\local\devices::ENROLTABLE, 'timecreated < ?', [$before]);
     }
 }

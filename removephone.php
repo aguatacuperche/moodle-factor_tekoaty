@@ -18,16 +18,16 @@
  * Takes away a phone that can approve the person's sign-ins, from «Your accesses»: by POST, with the session key, and
  * only a phone of the person signed in, with the multi-factor authentication passed.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\accesses;
+use factor_tekoaty\local\accesses;
 
-$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/removephone.php'));
+$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/tekoaty/removephone.php'));
 $PAGE->set_context(context_system::instance());
 require_login(null, false);
 require_sesskey();
@@ -37,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $done = accesses::remove_phone((int) $USER->id, required_param('id', PARAM_INT));
 redirect(
-    new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php'),
-    $done ? get_string('accesses:removedphone', 'factor_oksigeniaaty') : '',
+    new moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php'),
+    $done ? get_string('accesses:removedphone', 'factor_tekoaty') : '',
     null,
     \core\output\notification::NOTIFY_SUCCESS
 );

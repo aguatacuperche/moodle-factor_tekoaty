@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template factor_oksigeniaaty/mobile_approve
+    @template factor_tekoaty/mobile_approve
 
     The request in the app: who is signing in and from where, the three numbers and «It was not me»; or what happened.
     Angular reads double braces, so Mustache here uses <% %>.
@@ -37,50 +37,50 @@
     }
 }}
 {{=<% %>=}}
-<div class="ion-padding factor-oksigeniaaty-app">
+<div class="ion-padding factor-tekoaty-app">
 <%#pending%>
     <p><%who%></p>
     <p><strong><%where%></strong></p>
-    <ng-container *ngIf="oksigeniaatyEnrolled">
+    <ng-container *ngIf="tekoatyEnrolled">
 <%#typed%>
-    <p class="ion-margin-top"><strong><%#str%>approve:type, factor_oksigeniaaty<%/str%></strong> <%left%></p>
+    <p class="ion-margin-top"><strong><%#str%>approve:type, factor_tekoaty<%/str%></strong> <%left%></p>
     <p><strong><%nobody%></strong></p>
     <ion-item>
         <ion-input type="text" inputmode="numeric" maxlength="3" autocomplete="off" [(ngModel)]="CONTENT_OTHERDATA.code"
-            label="<%#str%>approve:typelabel, factor_oksigeniaaty<%/str%>" labelPlacement="stacked"></ion-input>
+            label="<%#str%>approve:typelabel, factor_tekoaty<%/str%>" labelPlacement="stacked"></ion-input>
     </ion-item>
-    <ion-button expand="block" size="large" [disabled]="oksigeniaatyBusy || !CONTENT_OTHERDATA.code"
-        (click)="oksigeniaatyAnswer(<%requestid%>, CONTENT_OTHERDATA.code)"><%#str%>approve:typebutton, factor_oksigeniaaty<%/str%></ion-button>
-    <p class="ion-text-center"><small><%#str%>approve:typehint, factor_oksigeniaaty<%/str%></small></p>
+    <ion-button expand="block" size="large" [disabled]="tekoatyBusy || !CONTENT_OTHERDATA.code"
+        (click)="tekoatyAnswer(<%requestid%>, CONTENT_OTHERDATA.code)"><%#str%>approve:typebutton, factor_tekoaty<%/str%></ion-button>
+    <p class="ion-text-center"><small><%#str%>approve:typehint, factor_tekoaty<%/str%></small></p>
 <%/typed%>
 <%^typed%>
-    <p class="ion-margin-top"><strong><%#str%>approve:pick, factor_oksigeniaaty<%/str%></strong> <%left%></p>
+    <p class="ion-margin-top"><strong><%#str%>approve:pick, factor_tekoaty<%/str%></strong> <%left%></p>
     <p><strong><%nobody%></strong></p>
     <ion-grid>
         <ion-row>
 <%#choices%>
             <ion-col>
-                <ion-button expand="block" size="large" [disabled]="oksigeniaatyBusy"
-                    (click)="oksigeniaatyAnswer(<%requestid%>, '<%value%>')"><%value%></ion-button>
+                <ion-button expand="block" size="large" [disabled]="tekoatyBusy"
+                    (click)="tekoatyAnswer(<%requestid%>, '<%value%>')"><%value%></ion-button>
             </ion-col>
 <%/choices%>
         </ion-row>
     </ion-grid>
-    <p class="ion-text-center"><small><%#str%>approve:pickhint, factor_oksigeniaaty<%/str%></small></p>
+    <p class="ion-text-center"><small><%#str%>approve:pickhint, factor_tekoaty<%/str%></small></p>
 <%/typed%>
     <div class="ion-padding-top ion-margin-top">
-        <ion-button expand="block" fill="outline" color="danger" [disabled]="oksigeniaatyBusy"
-            (click)="oksigeniaatyAnswer(<%requestid%>, 'deny')"><%#str%>approve:deny, factor_oksigeniaaty<%/str%></ion-button>
+        <ion-button expand="block" fill="outline" color="danger" [disabled]="tekoatyBusy"
+            (click)="tekoatyAnswer(<%requestid%>, 'deny')"><%#str%>approve:deny, factor_tekoaty<%/str%></ion-button>
     </div>
-    <ng-container *ngIf="oksigeniaatyFailed"><p class="ion-text-center"><%#str%>approve:failed, factor_oksigeniaaty<%/str%></p></ng-container>
+    <ng-container *ngIf="tekoatyFailed"><p class="ion-text-center"><%#str%>approve:failed, factor_tekoaty<%/str%></p></ng-container>
     </ng-container>
-    <ng-container *ngIf="!oksigeniaatyEnrolled"><p><%#str%>approve:notenrolled, factor_oksigeniaaty<%/str%></p></ng-container>
+    <ng-container *ngIf="!tekoatyEnrolled"><p><%#str%>approve:notenrolled, factor_tekoaty<%/str%></p></ng-container>
 <%/pending%>
 <%^pending%>
     <h2><%title%></h2>
     <p><%message%></p>
 <%#changepassword%>
-    <ion-button expand="block" core-link capture="false" inApp="true" href="<%changepassword%>"><%#str%>approve:changepassword, factor_oksigeniaaty<%/str%></ion-button>
+    <ion-button expand="block" core-link capture="false" inApp="true" href="<%changepassword%>"><%#str%>approve:changepassword, factor_tekoaty<%/str%></ion-button>
 <%/changepassword%>
 <%/pending%>
 </div>

@@ -14,20 +14,26 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * Telegram and WhatsApp, through Oksigenia Marandu, when it is installed: the question with the three numbers and «It
  * was not me», and its answer. Without Marandu, or with a version that cannot ask it yet, all of this is quiet and the
  * phone gets the request in the app only.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class chats {
-    /** @var string Marandu's API. */
-    private const API = '\local_oksigeniamarandu\api';
+    /**
+     * Marandu's API, with its new name or, on a site that still has it, the old one; or a class that does not exist.
+     *
+     * @return string The class.
+     */
+    private static function api(): string {
+        return teko::cls('\\local_tekomarandu\\api') ?? '\\local_tekomarandu\\api';
+    }
 
     /** @var string The question, as lib.php declares it. */
     public const NOTICE = 'login_check';
@@ -46,8 +52,9 @@ class chats {
      * @return bool
      */
     public static function supported(): bool {
-        return class_exists(self::API) && defined(self::API . '::OWNJOIN') && constant(self::API . '::OWNJOIN') === true
-            && method_exists(self::API, 'reaches') && method_exists(self::API, 'ask');
+        $api = self::api();
+        return class_exists($api) && defined($api . '::OWNJOIN') && constant($api . '::OWNJOIN') === true
+            && method_exists($api, 'reaches') && method_exists($api, 'ask');
     }
 
     /**
@@ -67,12 +74,12 @@ class chats {
      * @return bool
      */
     public static function available(int $userid): bool {
-        $api = self::API;
+        $api = self::api();
         if (!self::supported()) {
             return false;
         }
         try {
-            return (bool) $api::reaches('factor_oksigeniaaty', self::notice($userid), $userid);
+            return (bool) $api::reaches('factor_tekoaty', self::notice($userid), $userid);
         } catch (\Throwable $e) {
             debugging('Approve from the phone, Marandu: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return false;
@@ -87,7 +94,7 @@ class chats {
      * @return int How many chats it went to.
      */
     public static function ask(\stdClass $request, string $where): int {
-        $api = self::API;
+        $api = self::api();
         if (!self::supported()) {
             return 0;
         }
@@ -96,10 +103,10 @@ class chats {
         if (!$typed) {
             $params = array_merge($params, array_map('strval', request::choices($request)));
         }
-        $url = new \moodle_url('/admin/tool/mfa/factor/oksigeniaaty/approve.php', ['r' => $request->id]);
+        $url = new \moodle_url('/admin/tool/mfa/factor/tekoaty/approve.php', ['r' => $request->id]);
         try {
             return (int) $api::ask(
-                'factor_oksigeniaaty',
+                'factor_tekoaty',
                 self::notice((int) $request->userid),
                 $params,
                 self::ref($request),
@@ -123,12 +130,12 @@ class chats {
      * @param string $how answered or expired.
      */
     public static function close(\stdClass $request, string $how): void {
-        $api = self::API;
+        $api = self::api();
         if (!class_exists($api) || !method_exists($api, 'close_question')) {
             return;
         }
         try {
-            $api::close_question('factor_oksigeniaaty', self::ref($request), $how);
+            $api::close_question('factor_tekoaty', self::ref($request), $how);
         } catch (\Throwable $e) {
             debugging('Approve from the phone, Marandu: ' . $e->getMessage(), DEBUG_DEVELOPER);
         }
@@ -138,14 +145,21 @@ class chats {
      * An answer from Telegram or WhatsApp. Marandu has checked it comes from the chat the question went to, which is
      * the person's.
      *
-     * @param object $hook \local_oksigeniamarandu\hook\answer_received.
+     * @param object $hook \local_tekomarandu\hook\answer_received (or, before Marandu moved, \local_oksigeniamarandu\…).
      */
     public static function answer_received($hook): void {
         global $DB;
+        static $replies = [];
+        // The questions sent before the move name factor_oksigeniaaty; Marandu may send the same answer with both hooks.
         if (
-            $hook->get_component() !== 'factor_oksigeniaaty'
+            !teko::same((string) $hook->get_component(), 'factor_tekoaty')
             || !in_array($hook->get_notice(), [self::NOTICE, self::NOTICE_TYPED], true)
         ) {
+            return;
+        }
+        $key = implode('|', [$hook->get_ref(), $hook->get_itemid(), $hook->get_option(), $hook->get_time()]);
+        if (isset($replies[$key])) {
+            $hook->set_reply($replies[$key]);
             return;
         }
         if (!preg_match('/^login:(\d+)$/', (string) $hook->get_ref(), $parts)) {
@@ -153,7 +167,7 @@ class chats {
         }
         $request = $DB->get_record(request::TABLE, ['id' => (int) $parts[1]]);
         if (!$request) {
-            $hook->set_reply(get_string('approve:none', 'factor_oksigeniaaty'));
+            $hook->set_reply($replies[$key] = get_string('approve:none', 'factor_tekoaty'));
             return;
         }
         $option = (string) $hook->get_option();
@@ -168,7 +182,7 @@ class chats {
         }
         $channel = \core_text::substr((string) $hook->get_channel(), 0, 20);
         $status = request::answer((int) $request->id, (int) $request->userid, $choice, $channel);
-        $hook->set_reply(self::reply($status));
+        $hook->set_reply($replies[$key] = self::reply($status));
     }
 
     /**
@@ -182,7 +196,7 @@ class chats {
         if ($status === request::USED) {
             $status = request::APPROVED;
         }
-        return get_string('approve:' . (in_array($status, $known, true) ? $status : 'none'), 'factor_oksigeniaaty');
+        return get_string('approve:' . (in_array($status, $known, true) ? $status : 'none'), 'factor_tekoaty');
     }
 
     /**
@@ -192,18 +206,18 @@ class chats {
      * @return array Each channel the site has, with its name and its link; empty without a Marandu that can.
      */
     public static function join_links(int $userid): array {
-        $api = self::API;
+        $api = self::api();
         if (!self::supported() || !method_exists($api, 'invite') || !method_exists($api, 'join_url')) {
             return [];
         }
         try {
             // A code that lives as long as the page's QR: whoever sees this page later cannot use it.
-            $code = $api::invite('factor_oksigeniaaty', 0, $userid, '', devices::ENROLLIFE);
+            $code = $api::invite('factor_tekoaty', 0, $userid, '', devices::ENROLLIFE);
             $links = [];
             foreach (['telegram', 'whatsapp'] as $channel) {
                 $url = $api::join_url($channel, $code);
                 if ($url) {
-                    $links[] = ['channel' => $channel, 'name' => get_string('chan:' . $channel, 'factor_oksigeniaaty'),
+                    $links[] = ['channel' => $channel, 'name' => get_string('chan:' . $channel, 'factor_tekoaty'),
                         'url' => (string) $url];
                 }
             }
@@ -221,13 +235,13 @@ class chats {
      * @return array Each with id, name (the channel, and the chat's name or the number's last digits) and since.
      */
     public static function own(int $userid): array {
-        $api = self::API;
+        $api = self::api();
         if (!self::supported() || !method_exists($api, 'own_chats')) {
             return [];
         }
         $list = [];
-        foreach ($api::own_chats('factor_oksigeniaaty', $userid) as $chat) {
-            $name = get_string('chan:' . $chat['channel'], 'factor_oksigeniaaty');
+        foreach ($api::own_chats('factor_tekoaty', $userid) as $chat) {
+            $name = get_string('chan:' . $chat['channel'], 'factor_tekoaty');
             $who = $chat['ending'] !== '' ? '···' . $chat['ending'] : trim($chat['name']);
             $list[] = [
                 'id' => (int) $chat['id'],
@@ -247,11 +261,11 @@ class chats {
      * @return bool Whether there was one.
      */
     public static function unlink(int $userid, int $id): bool {
-        $api = self::API;
+        $api = self::api();
         if (!self::supported() || !method_exists($api, 'unlink_chat')) {
             return false;
         }
-        return (bool) $api::unlink_chat('factor_oksigeniaaty', $userid, $id);
+        return (bool) $api::unlink_chat('factor_tekoaty', $userid, $id);
     }
 
     /**

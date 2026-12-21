@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\output;
+namespace factor_tekoaty\output;
 
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\request;
 
 /**
  * The factor in the Moodle app.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -45,7 +45,7 @@ class mobile {
     private const KEYS_JS = <<<'JS'
 var self = this;
 var site = this.CoreSitesProvider.getCurrentSite();
-var storekey = 'factor_oksigeniaaty_' + site.getId();
+var storekey = 'factor_tekoaty_' + site.getId();
 var stored = function () {
     try {
         return JSON.parse(window.localStorage.getItem(storekey) || 'null');
@@ -68,24 +68,24 @@ var frombase64 = function (text) {
     }
     return bytes;
 };
-this.oksigeniaatyEnrolled = !!stored();
-this.oksigeniaatyBusy = false;
-this.oksigeniaatyFailed = false;
-this.oksigeniaatyAnswer = function (requestid, choice) {
+this.tekoatyEnrolled = !!stored();
+this.tekoatyBusy = false;
+this.tekoatyFailed = false;
+this.tekoatyAnswer = function (requestid, choice) {
     var keys = stored();
     var subtle = window.crypto && window.crypto.subtle;
     if (!keys || !subtle) {
-        self.oksigeniaatyEnrolled = false;
+        self.tekoatyEnrolled = false;
         return;
     }
-    self.oksigeniaatyBusy = true;
-    self.oksigeniaatyFailed = false;
+    self.tekoatyBusy = true;
+    self.tekoatyFailed = false;
     return subtle.importKey('raw', frombase64(keys.secret), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign'])
         .then(function (key) {
             return subtle.sign('HMAC', key, new TextEncoder().encode(requestid + ':' + choice));
         })
         .then(function (signature) {
-            return site.write('factor_oksigeniaaty_answer', {
+            return site.write('factor_tekoaty_answer', {
                 requestid: requestid,
                 choice: String(choice),
                 device: keys.device,
@@ -95,43 +95,43 @@ this.oksigeniaatyAnswer = function (requestid, choice) {
         .then(function (result) {
             if (result && result.status === 'notenrolled') {
                 window.localStorage.removeItem(storekey);
-                self.oksigeniaatyEnrolled = false;
+                self.tekoatyEnrolled = false;
                 return;
             }
             return self.refreshContent(false);
         })
         .catch(function () {
-            self.oksigeniaatyFailed = true;
+            self.tekoatyFailed = true;
         })
         .finally(function () {
-            self.oksigeniaatyBusy = false;
+            self.tekoatyBusy = false;
         });
 };
-this.oksigeniaatyEnrol = function () {
+this.tekoatyEnrol = function () {
     var code = self.CONTENT_OTHERDATA.code;
     var keys = stored();
     if (keys && keys.code === code) {
-        self.oksigeniaatyState = 'done';
+        self.tekoatyState = 'done';
         return;
     }
-    self.oksigeniaatyState = 'working';
+    self.tekoatyState = 'working';
     var label = window.device && window.device.model ? String(window.device.model) : '';
-    return site.write('factor_oksigeniaaty_enrol', {code: code, label: label}, {getFromCache: false, saveToCache: false})
+    return site.write('factor_tekoaty_enrol', {code: code, label: label}, {getFromCache: false, saveToCache: false})
         .then(function (result) {
             if (result && result.registered) {
                 window.localStorage.setItem(storekey, JSON.stringify({device: result.device, secret: result.secret, code: code}));
-                self.oksigeniaatyEnrolled = true;
-                self.oksigeniaatyState = 'done';
+                self.tekoatyEnrolled = true;
+                self.tekoatyState = 'done';
             } else {
-                self.oksigeniaatyState = 'failed';
+                self.tekoatyState = 'failed';
             }
         })
         .catch(function () {
-            self.oksigeniaatyState = 'failed';
+            self.tekoatyState = 'failed';
         });
 };
 if (this.CONTENT_OTHERDATA && this.CONTENT_OTHERDATA.code) {
-    this.oksigeniaatyEnrol();
+    this.tekoatyEnrol();
 }
 JS;
 
@@ -150,7 +150,7 @@ JS;
             'templates' => [[
                 'id' => 'main',
                 'html' => $OUTPUT->render_from_template(
-                    'factor_oksigeniaaty/mobile_approve',
+                    'factor_tekoaty/mobile_approve',
                     approval::context($request, $USER, false)
                 ),
             ]],
@@ -170,7 +170,7 @@ JS;
         return [
             'templates' => [[
                 'id' => 'main',
-                'html' => $OUTPUT->render_from_template('factor_oksigeniaaty/mobile_enrol', []),
+                'html' => $OUTPUT->render_from_template('factor_tekoaty/mobile_enrol', []),
             ]],
             'javascript' => self::KEYS_JS,
             'otherdata' => ['code' => clean_param((string) ($args['c'] ?? ''), PARAM_ALPHANUM)],

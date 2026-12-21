@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template factor_oksigeniaaty/approve
+    @template factor_tekoaty/approve
 
     The request on the web: who is signing in and from where, the three numbers and «It was not me»; or what happened.
 
@@ -29,43 +29,43 @@
         "nobody": "Nobody at the centre will ask you to tap a number. If someone does, tap «Not me».",
         "typed": false,
         "choices": [{"value": "42"}, {"value": "17"}, {"value": "85"}],
-        "formurl": "https://example.com/admin/tool/mfa/factor/oksigeniaaty/approve.php",
+        "formurl": "https://example.com/admin/tool/mfa/factor/tekoaty/approve.php",
         "sesskey": "x",
         "message": "",
         "changepassword": "",
         "approved": false
     }
 }}
-<div class="factor-oksigeniaaty-approve">
+<div class="factor-tekoaty-approve">
     {{#pending}}
     <p>{{who}}</p>
     <p><strong>{{where}}</strong></p>
     {{#typed}}
-    <p>{{#str}} approve:type, factor_oksigeniaaty {{/str}} {{left}}</p>
+    <p>{{#str}} approve:type, factor_tekoaty {{/str}} {{left}}</p>
     {{/typed}}
     {{^typed}}
-    <p>{{#str}} approve:pick, factor_oksigeniaaty {{/str}} {{left}}</p>
+    <p>{{#str}} approve:pick, factor_tekoaty {{/str}} {{left}}</p>
     {{/typed}}
-    <p class="factor-oksigeniaaty-nobody"><strong>{{nobody}}</strong></p>
+    <p class="factor-tekoaty-nobody"><strong>{{nobody}}</strong></p>
     {{#typed}}
-    <form method="post" action="{{formurl}}" class="factor-oksigeniaaty-typed mb-3">
+    <form method="post" action="{{formurl}}" class="factor-tekoaty-typed mb-3">
         <input type="hidden" name="r" value="{{requestid}}">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
-        <label for="factor-oksigeniaaty-typed-{{requestid}}">{{#str}} approve:typelabel, factor_oksigeniaaty {{/str}}</label>
-        <input type="text" class="form-control mb-2" id="factor-oksigeniaaty-typed-{{requestid}}" name="choice"
+        <label for="factor-tekoaty-typed-{{requestid}}">{{#str}} approve:typelabel, factor_tekoaty {{/str}}</label>
+        <input type="text" class="form-control mb-2" id="factor-tekoaty-typed-{{requestid}}" name="choice"
             inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" required>
-        <button type="submit" class="btn btn-primary w-100">{{#str}} approve:typebutton, factor_oksigeniaaty {{/str}}</button>
-        <p class="small mt-1">{{#str}} approve:typehint, factor_oksigeniaaty {{/str}}</p>
+        <button type="submit" class="btn btn-primary w-100">{{#str}} approve:typebutton, factor_tekoaty {{/str}}</button>
+        <p class="small mt-1">{{#str}} approve:typehint, factor_tekoaty {{/str}}</p>
     </form>
     {{/typed}}
     {{^typed}}
-    <div class="factor-oksigeniaaty-choices">
+    <div class="factor-tekoaty-choices">
         {{#choices}}
         <form method="post" action="{{formurl}}">
             <input type="hidden" name="r" value="{{requestid}}">
             <input type="hidden" name="choice" value="{{value}}">
             <input type="hidden" name="sesskey" value="{{sesskey}}">
-            <button type="submit" class="btn btn-primary factor-oksigeniaaty-choice">{{value}}</button>
+            <button type="submit" class="btn btn-primary factor-tekoaty-choice">{{value}}</button>
         </form>
         {{/choices}}
     </div>
@@ -74,13 +74,13 @@
         <input type="hidden" name="r" value="{{requestid}}">
         <input type="hidden" name="choice" value="deny">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
-        <button type="submit" class="btn btn-outline-danger w-100">{{#str}} approve:deny, factor_oksigeniaaty {{/str}}</button>
+        <button type="submit" class="btn btn-outline-danger w-100">{{#str}} approve:deny, factor_tekoaty {{/str}}</button>
     </form>
     {{/pending}}
     {{^pending}}
     <p role="status">{{message}}</p>
     {{#changepassword}}
-    <p><a class="btn btn-primary" href="{{changepassword}}">{{#str}} approve:changepassword, factor_oksigeniaaty {{/str}}</a></p>
+    <p><a class="btn btn-primary" href="{{changepassword}}">{{#str}} approve:changepassword, factor_tekoaty {{/str}}</a></p>
     {{/changepassword}}
     {{/pending}}
 </div>

@@ -24,14 +24,14 @@
  */
 (function() {
     // The setup page: wait until the app has registered the phone with this page's code, then go on by itself.
-    var setup = document.querySelector('[data-oksigeniaaty-enrolcheck]');
+    var setup = document.querySelector('[data-tekoaty-enrolcheck]');
     if (setup && window.fetch) {
         var setupform = setup.closest ? setup.closest('form') : null;
         var submit = setupform ? setupform.querySelector('[type="submit"]:not([name="cancel"])') : null;
         if (submit) {
             submit.hidden = true;
         }
-        var enrolurl = setup.getAttribute('data-oksigeniaaty-enrolcheck');
+        var enrolurl = setup.getAttribute('data-tekoaty-enrolcheck');
         var enrolled = false;
         var enroltick = function() {
             window.fetch(enrolurl, {credentials: 'same-origin', cache: 'no-store'}).then(function(response) {
@@ -44,8 +44,8 @@
                     window.setTimeout(enroltick, 2000);
                 } else if (data.status === 'done') {
                     enrolled = true;
-                    var wait = setup.querySelector('[data-oksigeniaaty-enrolwait]');
-                    var done = setup.querySelector('[data-oksigeniaaty-enroldone]');
+                    var wait = setup.querySelector('[data-tekoaty-enrolwait]');
+                    var done = setup.querySelector('[data-tekoaty-enroldone]');
                     if (wait) {
                         wait.hidden = true;
                     }
@@ -71,7 +71,7 @@
     }
 
     // Without a request to wait for (too many, not sent, expired), the form's button has nothing to confirm.
-    var still = document.querySelector('[data-oksigeniaaty-nosubmit]');
+    var still = document.querySelector('[data-tekoaty-nosubmit]');
     if (still) {
         var form0 = still.closest ? still.closest('form') : null;
         var button0 = form0 ? form0.querySelector('[name="submitbutton"]') : null;
@@ -81,11 +81,11 @@
         return;
     }
 
-    var box = document.querySelector('[data-oksigeniaaty-check]');
+    var box = document.querySelector('[data-tekoaty-check]');
     if (!box || !window.fetch) {
         return;
     }
-    var url = box.getAttribute('data-oksigeniaaty-check');
+    var url = box.getAttribute('data-tekoaty-check');
     var form = box.closest ? box.closest('form') : null;
     var done = false;
     var failures = 0;
@@ -99,7 +99,7 @@
     }
 
     // «Not getting it? Send another notice», once there has been time for it to arrive.
-    var resend = box.querySelector('[data-oksigeniaaty-resend]');
+    var resend = box.querySelector('[data-tekoaty-resend]');
     if (resend) {
         window.setTimeout(function() {
             resend.hidden = false;
@@ -143,15 +143,15 @@
     };
 
     // What is left, on the screen every second; to a screen reader, only at two minutes, one and thirty seconds.
-    var leftBox = box.querySelector('[data-oksigeniaaty-left]');
-    var sayBox = box.querySelector('[data-oksigeniaaty-says]');
-    var seconds = leftBox ? parseInt(leftBox.getAttribute('data-oksigeniaaty-left'), 10) : 0;
+    var leftBox = box.querySelector('[data-tekoaty-left]');
+    var sayBox = box.querySelector('[data-tekoaty-says]');
+    var seconds = leftBox ? parseInt(leftBox.getAttribute('data-tekoaty-left'), 10) : 0;
     if (leftBox && seconds > 0) {
         var deadline = Date.now() + seconds * 1000;
-        var pattern = leftBox.getAttribute('data-oksigeniaaty-lefttext') || '%s';
+        var pattern = leftBox.getAttribute('data-tekoaty-lefttext') || '%s';
         var says = {};
         try {
-            says = JSON.parse(sayBox ? sayBox.getAttribute('data-oksigeniaaty-says') : '{}') || {};
+            says = JSON.parse(sayBox ? sayBox.getAttribute('data-tekoaty-says') : '{}') || {};
         } catch (e) {
             says = {};
         }

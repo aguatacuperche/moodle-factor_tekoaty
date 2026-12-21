@@ -18,7 +18,7 @@
  * Where the QR of the setup page leads when it is read with the phone's camera instead of with the app: a button that
  * opens it in the app, which registers the phone. The code does nothing here; the app uses it with its own session.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,18 +28,18 @@
 // phpcs:ignore moodle.Files.RequireLogin.Missing
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\reach;
+use factor_tekoaty\local\reach;
 
 $code = optional_param('c', '', PARAM_ALPHANUM);
-$url = new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/enrol.php', $code !== '' ? ['c' => $code] : []);
-$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/enrol.php'));
+$url = new moodle_url('/admin/tool/mfa/factor/tekoaty/enrol.php', $code !== '' ? ['c' => $code] : []);
+$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/tekoaty/enrol.php'));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('login');
-$title = get_string('enrolpage:title', 'factor_oksigeniaaty');
+$title = get_string('enrolpage:title', 'factor_tekoaty');
 $PAGE->set_title($title);
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('factor_oksigeniaaty/enrol', [
+echo $OUTPUT->render_from_template('factor_tekoaty/enrol', [
     'title' => $title,
     'applink' => $code !== '' ? reach::app_link($url) : '',
 ]);

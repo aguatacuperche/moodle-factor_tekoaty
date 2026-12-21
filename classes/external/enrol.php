@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\external;
+namespace factor_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use factor_oksigeniaaty\local\devices;
+use factor_tekoaty\local\devices;
 
 /**
  * The app registers this phone to approve sign-ins, with the code of the QR or link of the factor's setup page, which
  * only shows after another factor. It gets back the phone's key, once; the app keeps it and signs every answer.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

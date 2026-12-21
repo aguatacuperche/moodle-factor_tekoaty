@@ -20,16 +20,16 @@
  * factor is passed, as the factor lists it among the pages that do not wait for it, and only for a session whose
  * request was stopped.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\request;
+use factor_tekoaty\local\request;
 
-$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/stopped.php'));
+$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/tekoaty/stopped.php'));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('login');
 require_login(null, false);
@@ -43,12 +43,12 @@ if (!$request || !in_array($request->status, [request::DENIED, request::WRONG], 
 \tool_mfa\event\user_failed_mfa::user_failed_mfa_event($USER)->trigger();
 \tool_mfa\manager::mfa_logout();
 
-$title = get_string('stopped:title', 'factor_oksigeniaaty');
+$title = get_string('stopped:title', 'factor_tekoaty');
 $PAGE->set_title($title);
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('factor_oksigeniaaty/stopped', [
+echo $OUTPUT->render_from_template('factor_tekoaty/stopped', [
     'title' => $title,
-    'message' => get_string($request->status === request::WRONG ? 'stopped:wrong' : 'stopped:denied', 'factor_oksigeniaaty'),
+    'message' => get_string($request->status === request::WRONG ? 'stopped:wrong' : 'stopped:denied', 'factor_tekoaty'),
     'loginurl' => (new moodle_url('/login/index.php'))->out(false),
 ]);
 echo $OUTPUT->footer();

@@ -17,17 +17,17 @@
 /**
  * New recovery codes, made by POST from «Your accesses» and shown once, to print them: only their hashes are kept.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../../../../config.php');
 
-use factor_oksigeniaaty\local\recovery;
+use factor_tekoaty\local\recovery;
 
-$accesses = new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/accesses.php');
-$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/oksigeniaaty/codes.php'));
+$accesses = new moodle_url('/admin/tool/mfa/factor/tekoaty/accesses.php');
+$PAGE->set_url(new moodle_url('/admin/tool/mfa/factor/tekoaty/codes.php'));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 require_login(null, false);
@@ -41,11 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 require_sesskey();
 
 $codes = recovery::create((int) $USER->id);
-$title = get_string('recovery:pagetitle', 'factor_oksigeniaaty');
+$title = get_string('recovery:pagetitle', 'factor_tekoaty');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 $PAGE->requires->js_amd_inline("
-    document.querySelectorAll('[data-oksigeniaaty-print]').forEach(function(button) {
+    document.querySelectorAll('[data-tekoaty-print]').forEach(function(button) {
         button.hidden = false;
         button.addEventListener('click', function() {
             window.print();
@@ -54,13 +54,13 @@ $PAGE->requires->js_amd_inline("
 ");
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('factor_oksigeniaaty/codes', [
+echo $OUTPUT->render_from_template('factor_tekoaty/codes', [
     'codes' => array_map(fn($code) => ['code' => $code], $codes),
-    'for' => get_string('recovery:pagefor', 'factor_oksigeniaaty', (object) [
+    'for' => get_string('recovery:pagefor', 'factor_tekoaty', (object) [
         'name' => fullname($USER),
         'site' => format_string(get_site()->fullname, true, ['context' => context_system::instance()]),
         // in words and with its year: a sheet of paper is read long after «today»
-        'date' => userdate(time(), get_string('accesses:dateformatyear', 'factor_oksigeniaaty')),
+        'date' => userdate(time(), get_string('accesses:dateformatyear', 'factor_tekoaty')),
     ]),
     'backurl' => $accesses->out(false),
 ]);

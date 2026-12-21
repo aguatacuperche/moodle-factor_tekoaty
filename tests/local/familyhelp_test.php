@@ -14,21 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace factor_oksigeniaaty\local;
+namespace factor_tekoaty\local;
 
 /**
  * The help of the family: who can give the code, the code that only works in the browser that asked, «They did not
  * ask me», and the limits.
  *
- * @package    factor_oksigeniaaty
+ * @package    factor_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \factor_oksigeniaaty\local\familyhelp
- * @covers     \factor_oksigeniaaty\local\accesses
+ * @covers     \factor_tekoaty\local\familyhelp
+ * @covers     \factor_tekoaty\local\accesses
  */
 final class familyhelp_test extends \advanced_testcase {
     /** @var string Oksigenia Family's API. */
-    private const FAMILY = '\local_oksigeniafamily\api';
+    private const FAMILY = '\local_tekofamily\api';
 
     /**
      * The factor on, and Oksigenia Family, without which there is no help of the family.
@@ -40,7 +40,7 @@ final class familyhelp_test extends \advanced_testcase {
         }
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');
-        set_config('enabled', 1, 'factor_oksigeniaaty');
+        set_config('enabled', 1, 'factor_tekoaty');
         \core_plugin_manager::reset_caches();
     }
 
@@ -73,7 +73,7 @@ final class familyhelp_test extends \advanced_testcase {
         [$ana, $luis, $stranger] = $this->household();
         $this->assertSame([(int) $luis->id], familyhelp::helpers((int) $ana->id));
         $this->assertSame([], familyhelp::helpers((int) $stranger->id));
-        set_config('familyhelp', 0, 'factor_oksigeniaaty');
+        set_config('familyhelp', 0, 'factor_tekoaty');
         $this->assertSame([], familyhelp::helpers((int) $ana->id));
     }
 
