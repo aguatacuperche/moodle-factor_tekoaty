@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.17-dev (22 December 2026)
+
+- The install also passes to the new name the app's settings that named the old plugin (the features turned off for
+  the app, such as a menu entry of the plugin); the app's URL scheme, `oksigeniaaty`, stays.
+
 ## 0.2.16-dev (22 December 2026)
 
 - The factor is now `factor_tekoaty`, a name without any company's: until 21 December 2026 it was `factor_oksigeniaaty`.
