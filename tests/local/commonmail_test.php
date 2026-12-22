@@ -17,12 +17,12 @@
 namespace factor_tekoaty\local;
 
 /**
- * The notices of the security of an account in the common look of the organization, by the way of Oksigenia Marandu
+ * The notices of the security of an account in the common look of the organization, by the way of Marandu
  * when it is there.
  *
  * @package    factor_tekoaty
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \factor_tekoaty\local\commonmail
  * @covers     \factor_tekoaty\local\recovery
@@ -56,12 +56,12 @@ final class commonmail_test extends \advanced_testcase {
     }
 
     /**
-     * With Oksigenia Marandu, the mail of the notice that recovery codes were made goes in the common look, with a
+     * With Marandu, the mail of the notice that recovery codes were made goes in the common look, with a
      * text version and the button to «Your accesses».
      */
     public function test_recovery_in_the_common_look(): void {
         if (!commonmail::available()) {
-            $this->markTestSkipped('Oksigenia Marandu 0.70 or later is not installed.');
+            $this->markTestSkipped('Marandu 0.70 or later is not installed.');
         }
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');

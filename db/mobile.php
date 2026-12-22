@@ -19,7 +19,7 @@
  * the notice. No entry in the main menu; the handler is there for its init, which registers the link.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

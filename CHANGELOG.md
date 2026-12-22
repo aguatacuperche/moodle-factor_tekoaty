@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.18-dev (22 December 2026)
+
+- No company is named any more in the plugin's texts, comments and documents. The copyright holder is Eraorahan; the
+  licence is still the GNU GPL v3 or later.
+- The repository's development files (GitHub workflows and hooks) stay out of the plugin's package.
+
 ## 0.2.17-dev (22 December 2026)
 
 - The install also passes to the new name the app's settings that named the old plugin (the features turned off for
@@ -25,7 +31,7 @@
 
 ## 0.2.14-dev (5 December 2026)
 
-- The copy of the common mail takes the relay of the organization, the way Oksigenia Marandu 0.88.0 and later send
+- The copy of the common mail takes the relay of the organization, the way Marandu 0.88.0 and later send
   every mail, as a way it went, as in Aty and Family. The notices of the factor did not depend on it: they went and go
   as they did.
 
@@ -38,7 +44,7 @@
 ## 0.2.12-dev (27 November 2026)
 
 - The notices of a new phone, of the recovery codes and of the help of the family go by mail in the common look of the
-  organization, by the way of Oksigenia Marandu 0.70 or later when it is there: its name, colour and logo inside the
+  organization, by the way of Marandu 0.70 or later when it is there: its name, colour and logo inside the
   mail, a greeting, a button to «Your accesses» (or to the code, for the adult asked to help), why it arrives and a text
   version. What the bell and the app show does not change, and without Marandu they go as before.
 
@@ -49,13 +55,13 @@
 
 ## 0.2.10-dev (22 November 2026)
 
-- Help of the family, for someone without their phone and without their recovery codes (with Oksigenia Family): «No
+- Help of the family, for someone without their phone and without their recovery codes (with Family): «No
   phone or codes? Ask an adult of your family for help» on the sign-in screen tells every other adult of their household
   with an account. The notice leads to a page, behind that adult's own sign-in, with a code of six digits to tell them in
   person or on the phone, as Apple's recovery contacts do: the code never goes to whoever asks. It works once, for ten
   minutes, and only in the browser that asked. «They did not ask me» stops it, ends that browser's session and blocks
   asking again for a day; no more than three a day. The person is told when help is asked for, used or stopped.
-  «Your accesses» names who can help. A setting turns it off; without Oksigenia Family it does not show.
+  «Your accesses» names who can help. A setting turns it off; without Family it does not show.
 - Its design: the helper's page fits a phone without scrolling (who asks, the code large with the time left, and «They
   did not ask me» with the warning, the only red edge on the page), and each other state in a calm card of its own.
 
@@ -132,7 +138,7 @@ The 0.2.5-dev, only in dev and beta, had a first wording of the warning that rep
   the request from any phone, or join a Telegram chat of their own and answer there. Now a phone is registered from
   the multi-factor preferences, which wait for another factor: the app reads a QR there and gets a key that only it
   and the site know, and every answer goes signed with it. Chats count only when joined with a link of that same
-  page, and only with an Oksigenia Marandu that can tell them apart (its `OWNJOIN`); with an older one, the factor
+  page, and only with an Marandu that can tell them apart (its `OWNJOIN`); with an older one, the factor
   does not ask on chats. On upgrade, the empty rows of the factor are removed and the waiting requests expire.
 - A sign-in stopped from the phone fails at once on any page, ends that browser's session, counts a failure, and
   holds back new requests for 30 minutes (a day after three); at most three requests in a quarter of an hour.
@@ -160,5 +166,5 @@ The 0.2.5-dev, only in dev and beta, had a first wording of the warning that rep
 ## 0.1.0-dev (21 November 2026)
 
 - First version: the sign-in screen shows a number, the phone gets a notice with three numbers and «It was not me»,
-  and the screen goes on by itself when the right number is tapped. In the Moodle app, on the web and, with Oksigenia
-  Marandu, on Telegram and WhatsApp.
+  and the screen goes on by itself when the right number is tapped. In the Moodle app, on the web and, with Marandu, on
+  Telegram and WhatsApp.

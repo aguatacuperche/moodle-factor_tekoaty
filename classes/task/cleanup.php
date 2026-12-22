@@ -21,7 +21,7 @@ namespace factor_tekoaty\task;
  * longer than that, also for whoever does not sign in again.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cleanup extends \core\task\scheduled_task {

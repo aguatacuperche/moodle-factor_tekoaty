@@ -31,11 +31,11 @@ use tool_mfa\plugininfo\factor as states;
  * not me», and the person taps the one on the screen. The screen goes on by itself as soon as the phone answers.
  *
  * The phone that approves is registered first, from the multi-factor preferences, which wait for another factor: a
- * QR that the app reads, and from which it gets a key of its own; or a chat of Oksigenia Marandu joined with a link of
+ * QR that the app reads, and from which it gets a key of its own; or a chat of Marandu joined with a link of
  * that same page. Whoever only has the password can get a token of the app, but not that key nor that link.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class factor extends object_factor_base {

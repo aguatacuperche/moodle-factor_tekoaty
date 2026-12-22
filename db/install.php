@@ -18,13 +18,13 @@
  * The install of factor_tekoaty: on a site with factor_oksigeniaaty, its data passes to the new name.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
  * Take the data of factor_oksigeniaaty, the old name of this factor until 21 December 2026, if the site has it: its
- * tables, settings and the rest (local\from_oksigenia), and each person's phones in tool_mfa, which keeps a factor by its
+ * tables, settings and the rest (local\from_old_name), and each person's phones in tool_mfa, which keeps a factor by its
  * short name. Afterwards the old plugin is uninstalled.
  *
  * @return bool
@@ -32,7 +32,7 @@
 function xmldb_factor_tekoaty_install(): bool {
     global $DB;
 
-    $moved = \factor_tekoaty\local\from_oksigenia::run(
+    $moved = \factor_tekoaty\local\from_old_name::run(
         'factor_oksigeniaaty',
         'factor_tekoaty',
         __DIR__ . '/install.xml',

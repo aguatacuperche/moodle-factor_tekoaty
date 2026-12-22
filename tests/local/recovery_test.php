@@ -20,7 +20,7 @@ namespace factor_tekoaty\local;
  * Recovery codes: made, spent once, replaced, told to the person, and the sign-in screen that takes them.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \factor_tekoaty\local\recovery
  * @covers     \factor_tekoaty\factor

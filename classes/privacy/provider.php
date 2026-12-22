@@ -28,7 +28,7 @@ use core_privacy\local\request\writer;
  * The requests to approve a sign-in, in the user's context. They are kept for 30 days, for «Your accesses».
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements

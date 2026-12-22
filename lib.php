@@ -18,12 +18,12 @@
  * Callbacks of the factor for other plugins.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
- * The question Oksigenia Marandu sends to Telegram and WhatsApp: «Is it you?», with the three numbers and «It was not
+ * The question Marandu sends to Telegram and WhatsApp: «Is it you?», with the three numbers and «It was not
  * me». A number's button takes its label from the values of the question; WhatsApp only gets it inside the 24 hours of
  * a conversation, never as a template, whose buttons could not carry the numbers.
  *

@@ -21,22 +21,22 @@ namespace factor_tekoaty\local;
  * ask me», and the limits.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \factor_tekoaty\local\familyhelp
  * @covers     \factor_tekoaty\local\accesses
  */
 final class familyhelp_test extends \advanced_testcase {
-    /** @var string Oksigenia Family's API. */
+    /** @var string Family's API. */
     private const FAMILY = '\local_tekofamily\api';
 
     /**
-     * The factor on, and Oksigenia Family, without which there is no help of the family.
+     * The factor on, and Family, without which there is no help of the family.
      */
     protected function setUp(): void {
         parent::setUp();
         if (!class_exists(self::FAMILY)) {
-            $this->markTestSkipped('Oksigenia Family is not installed.');
+            $this->markTestSkipped('Family is not installed.');
         }
         $this->resetAfterTest();
         set_config('enabled', 1, 'tool_mfa');

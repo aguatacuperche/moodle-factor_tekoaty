@@ -17,12 +17,12 @@
 namespace factor_tekoaty\local;
 
 /**
- * Telegram and WhatsApp, through Oksigenia Marandu, when it is installed: the question with the three numbers and «It
+ * Telegram and WhatsApp, through Marandu, when it is installed: the question with the three numbers and «It
  * was not me», and its answer. Without Marandu, or with a version that cannot ask it yet, all of this is quiet and the
  * phone gets the request in the app only.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class chats {

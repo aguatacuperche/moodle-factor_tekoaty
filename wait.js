@@ -19,7 +19,7 @@
  *
  * A plain script, not an AMD module: it runs before the factor is passed, on the oldest browsers of a school.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 (function() {

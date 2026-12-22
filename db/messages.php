@@ -18,7 +18,7 @@
  * The notice that asks the phone to approve a sign-in.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $messageproviders = [
     // To the phone and to the other screens where the person is signed in; never by email, which is no faster than
     // the email factor and would leave the choice in a mailbox. Telegram and WhatsApp get it as a question with
-    // buttons, through Oksigenia Marandu, not as a plain notice.
+    // buttons, through Marandu, not as a plain notice.
     'approval' => [
         'defaults' => [
             'airnotifier' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,

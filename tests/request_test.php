@@ -25,7 +25,7 @@ use factor_tekoaty\local\request;
  * The requests to approve a sign-in: the numbers, the answers, the time, the limits and who reaches them.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \factor_tekoaty\local\request
  * @covers     \factor_tekoaty\local\reach

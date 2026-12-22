@@ -18,13 +18,13 @@
  * phone's key, instead of the site in a window that would ask for the factor again; and the setup page's link
  * registers this phone.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 const that = this;
 
-class OksigeniaAtyApproveLinks extends that.CoreContentLinksHandlerBase {
+class TekoAtyApproveLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
         this.name = 'factor_tekoaty_approve';
@@ -45,10 +45,10 @@ class OksigeniaAtyApproveLinks extends that.CoreContentLinksHandlerBase {
     }
 }
 
-that.CoreContentLinksDelegate.registerHandler(new OksigeniaAtyApproveLinks());
+that.CoreContentLinksDelegate.registerHandler(new TekoAtyApproveLinks());
 
 // The setup page's QR or link: this phone registers itself, with the app's own session.
-class OksigeniaAtyEnrolLinks extends that.CoreContentLinksHandlerBase {
+class TekoAtyEnrolLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
         this.name = 'factor_tekoaty_enrol';
@@ -69,4 +69,4 @@ class OksigeniaAtyEnrolLinks extends that.CoreContentLinksHandlerBase {
     }
 }
 
-that.CoreContentLinksDelegate.registerHandler(new OksigeniaAtyEnrolLinks());
+that.CoreContentLinksDelegate.registerHandler(new TekoAtyEnrolLinks());

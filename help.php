@@ -19,7 +19,7 @@
  * phone, and «They did not ask me», which stops it. It waits for the adult's own sign-in and factor like any page.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

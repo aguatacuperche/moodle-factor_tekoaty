@@ -18,7 +18,7 @@ namespace factor_tekoaty\local;
 
 /**
  * Help from the family, for someone without their phone and without their recovery codes: another adult of their
- * household (Oksigenia Family), signed in on their own account, sees a code of six digits and tells it to them, in
+ * household (Family), signed in on their own account, sees a code of six digits and tells it to them, in
  * person or on the phone. As Apple's recovery contacts do: the code never travels to the person who asks, only to
  * someone who knows them.
  *
@@ -27,7 +27,7 @@ namespace factor_tekoaty\local;
  * that browser's session. The person is told on every channel when help is asked for and when it is used.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class familyhelp {
@@ -49,11 +49,11 @@ class familyhelp {
     /** @var int Asked this many times in a day, no more until the day is over. */
     public const MAXDAY = 3;
 
-    /** @var string Oksigenia Family's API. */
+    /** @var string Family's API. */
     private const FAMILY = '\local_tekofamily\api';
 
     /**
-     * Whether the site offers it: Oksigenia Family installed and on, and the setting not turned off.
+     * Whether the site offers it: Family installed and on, and the setting not turned off.
      *
      * @return bool
      */

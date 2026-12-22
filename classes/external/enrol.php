@@ -27,7 +27,7 @@ use factor_tekoaty\local\devices;
  * only shows after another factor. It gets back the phone's key, once; the app keeps it and signs every answer.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class enrol extends external_api {

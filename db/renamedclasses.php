@@ -21,7 +21,7 @@
  * Remove with the rest of the double names.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -37,7 +37,6 @@ $renamedclasses = [
     'factor_oksigeniaaty\\local\\commonmail' => 'factor_tekoaty\\local\\commonmail',
     'factor_oksigeniaaty\\local\\devices' => 'factor_tekoaty\\local\\devices',
     'factor_oksigeniaaty\\local\\familyhelp' => 'factor_tekoaty\\local\\familyhelp',
-    'factor_oksigeniaaty\\local\\from_oksigenia' => 'factor_tekoaty\\local\\from_oksigenia',
     'factor_oksigeniaaty\\local\\reach' => 'factor_tekoaty\\local\\reach',
     'factor_oksigeniaaty\\local\\recovery' => 'factor_tekoaty\\local\\recovery',
     'factor_oksigeniaaty\\local\\request' => 'factor_tekoaty\\local\\request',

@@ -54,4 +54,4 @@ Moodle 4.5 to 5.3, with multi-factor authentication on, and the site's push noti
 
 ## Licence
 
-GNU GPL v3 or later. © 2026 Oksigenia SL.
+GNU GPL v3 or later. © 2026 Eraorahan.

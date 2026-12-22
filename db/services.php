@@ -18,7 +18,7 @@
  * Web services of the factor.
  *
  * @package    factor_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -44,7 +44,7 @@ $functions = [
 ];
 
 // The old names (factor_oksigeniaaty_…, until 21 December 2026), for the approval screen the app keeps until it loads
-// the new one (shared/nombres-teko.md in hq). The migration (local\from_oksigenia) gives the new factor the rows of the
+// the new one (shared/nombres-teko.md in hq). The migration (local\from_old_name) gives the new factor the rows of the
 // old ones. Remove with the rest of the double names.
 foreach (array_keys($functions) as $name) {
     $functions[preg_replace('/^factor_tekoaty_/', 'factor_oksigeniaaty_', $name)] = $functions[$name];
